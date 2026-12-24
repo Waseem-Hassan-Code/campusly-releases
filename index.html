@@ -148,7 +148,7 @@
   <div class="glass" style="padding:34px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between">
     <div><h2 style="margin:0 0 6px">Bring Campusly to your school</h2><p class="sub" style="margin:0">Talk to us and we'll set your school up.</p></div>
     <div style="display:flex;gap:12px;flex-wrap:wrap">
-      <a class="btn btn-primary" id="whatsapp" href="#">💬 WhatsApp</a>
+      <a class="btn btn-primary" id="whatsapp" href="#">💬 WhatsApp <span id="wa-number" style="font-weight:600;opacity:.85"></span></a>
       <a class="btn btn-ghost" id="email" href="#">✉ Email</a>
     </div>
   </div>
@@ -165,7 +165,7 @@ const CONFIG = {
   github: { owner: "Waseem-Hassan-Code", repo: "campusly-releases" }, // public repo with the desktop releases
   apiUrl: "https://api.example.com",                                     // your Campusly API (privacy + delete pages)
   playStore: "",                                                          // Play Store link once the app is published
-  whatsapp: "923000000000",                                               // number in international form, no +
+  whatsapp: "923089200174",                                               // number in international form, no +
   email: "hello@example.com",
 };
 /* ================================= */
@@ -178,6 +178,7 @@ $("win-all").href = releases;
 $("privacy").href = `${CONFIG.apiUrl}/api/v1/legal/privacy`;
 $("delete").href = `${CONFIG.apiUrl}/api/v1/legal/delete-account`;
 $("whatsapp").href = `https://wa.me/${CONFIG.whatsapp}`;
+$("wa-number").textContent = "+" + CONFIG.whatsapp.replace(/^(\d{2})(\d{3})(\d{7})$/, "$1 $2 $3");
 $("email").href = `mailto:${CONFIG.email}`;
 if (CONFIG.playStore) $("play-dl").href = CONFIG.playStore;
 else { $("play-dl").removeAttribute("href"); $("play-dl").style.opacity = .55; $("play-soon").textContent = "Coming soon to Google Play."; }
