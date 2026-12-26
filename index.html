@@ -59,6 +59,18 @@
   .pill{display:inline-block;align-self:flex-start;padding:3px 10px;border-radius:999px;background:#e0eaff;color:var(--blue);font-weight:700;font-size:12px}
   details{padding:18px 22px;margin-bottom:12px} summary{font-weight:700;cursor:pointer;list-style:none} summary::-webkit-details-marker{display:none}
   summary::after{content:"+";float:right;font-size:20px;color:var(--blue)} details[open] summary::after{content:"–"} details p{color:var(--muted);margin:10px 0 0}
+  /* register */
+  .reg{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;align-items:start}
+  .form{padding:28px} .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px} .field label{font-weight:700;font-size:13px;color:var(--muted)}
+  .field input,.field textarea{font:inherit;padding:11px 13px;border-radius:12px;border:1px solid #cfd9ec;background:rgba(255,255,255,.9);color:var(--text);outline:none}
+  .field input:focus,.field textarea:focus{border-color:var(--sky);box-shadow:0 0 0 3px rgba(47,111,209,.15)}
+  .field .hint{font-size:12px;color:var(--muted)} .field.bad input{border-color:#dc2626} .field.bad .hint{color:#dc2626}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .note{padding:12px 14px;border-radius:12px;font-size:14px;margin-bottom:12px} .note.err{background:#fee2e2;color:#7f1d1d} .note.ok{background:#dcfce7;color:#14532d} .note.wait{background:#fff7e6;color:#7c4a03}
+  .keybox{font-family:ui-monospace,Consolas,monospace;font-weight:700;word-break:break-all;background:#0b1f47;color:#fff;padding:12px 14px;border-radius:12px;margin:6px 0 12px}
+  .perks{padding:28px} .perks li{margin:0 0 10px;color:var(--muted)} .perks b{color:var(--text)}
+  @media (max-width:900px){.reg,.row2{grid-template-columns:1fr}}
   footer{padding:40px 0 60px;color:var(--muted);font-size:14px} footer .row{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
   footer a{color:var(--muted)}
   @media (max-width:900px){.hero{grid-template-columns:1fr;padding-top:40px}.phones{height:440px}.phone{width:200px}.grid,.steps,.download{grid-template-columns:1fr}nav .links{display:none}}
@@ -70,7 +82,7 @@
 
 <nav><div class="bar glass">
   <a class="brand" href="#"><span class="mk"><img src="assets/logo-mark.png" alt=""></span>Campusly</a>
-  <div class="links"><a href="#features">Features</a><a href="#how">How it works</a><a href="#download">Download</a><a href="#faq">FAQ</a></div>
+  <div class="links"><a href="#features">Features</a><a href="#how">How it works</a><a href="#download">Download</a><a href="#register">Register</a><a href="#faq">FAQ</a></div>
   <a class="btn btn-primary" href="#download">Download</a>
 </div></nav>
 
@@ -81,7 +93,7 @@
     <p class="lead">Campusly keeps students, fees, attendance, results and certificates on your school computer, syncs everything online, and gives teachers and families a mobile app.</p>
     <div class="cta">
       <a class="btn btn-primary" id="hero-dl" href="#download">⬇ Download for Windows</a>
-      <a class="btn btn-ghost" href="#contact">Get your school set up</a>
+      <a class="btn btn-ghost" href="#register">Register your school</a>
     </div>
     <p class="meta" id="hero-meta">Free updates, installed automatically.</p>
   </div>
@@ -109,7 +121,7 @@
   <h2>Up and running in an afternoon</h2>
   <p class="sub">No server to buy, nothing to configure on your side.</p>
   <div class="steps">
-    <div class="step glass"><h3>1. We set up your school</h3><p style="color:var(--muted);margin:0">Contact us. You get an <b>access key</b> and your admin login.</p></div>
+    <div class="step glass"><h3>1. Register your school</h3><p style="color:var(--muted);margin:0">Fill in the form below or in the Windows program. Once we approve it you get an <b>access key</b> and your admin login.</p></div>
     <div class="step glass"><h3>2. Install Campusly</h3><p style="color:var(--muted);margin:0">Download the Windows program below and paste the access key. That's all.</p></div>
     <div class="step glass"><h3>3. Invite your families</h3><p style="color:var(--muted);margin:0">Share your school code. Students, parents and teachers join from the app; you approve them.</p></div>
   </div>
@@ -144,6 +156,42 @@
   <details class="glass"><summary>Is our data safe?</summary><p>Each school has its own database. Families and teachers see only what belongs to them, and posts in the school feed can be checked by teachers before others see them.</p></details>
 </div></section>
 
+<section id="register"><div class="wrap">
+  <h2>Register your school</h2>
+  <p class="sub">Send your details and we'll contact you on WhatsApp. Once approved you get your access key and admin login here and on WhatsApp.</p>
+  <div class="reg">
+    <div class="perks glass">
+      <h3 style="margin-top:0">What happens next</h3>
+      <ol style="padding-left:20px;margin:0">
+        <li><b>We check your request</b> and message you on the WhatsApp number you give.</li>
+        <li><b>We approve it.</b> Your school's own online database is made with classes and subjects ready.</li>
+        <li><b>You get an access key</b> and your admin login. Paste the key into Campusly for Windows on every office computer.</li>
+      </ol>
+      <p style="color:var(--muted);font-size:14px;margin:16px 0 0">Prefer to register inside the program? Install Campusly for Windows and choose <b>Register your school</b>: it sets itself up on its own once approved.</p>
+    </div>
+    <form class="form glass" id="reg-form" novalidate>
+      <div id="reg-msg"></div>
+      <div id="reg-fields">
+        <div class="field"><label for="r-school">School name</label><input id="r-school" required maxlength="120" placeholder="e.g. Iqra Model School"></div>
+        <div class="row2">
+          <div class="field"><label for="r-city">City</label><input id="r-city" required maxlength="60"></div>
+          <div class="field"><label for="r-students">Students (about)</label><input id="r-students" type="number" min="1" max="20000"></div>
+        </div>
+        <div class="field"><label for="r-address">Address</label><input id="r-address" maxlength="200"></div>
+        <div class="field"><label for="r-name">Your full name</label><input id="r-name" required maxlength="80"></div>
+        <div class="row2">
+          <div class="field" id="f-wa"><label for="r-wa">WhatsApp number</label><input id="r-wa" required inputmode="tel" placeholder="0300 1234567"><span class="hint">A Pakistani mobile number. We contact you here.</span></div>
+          <div class="field"><label for="r-phone">Other phone (optional)</label><input id="r-phone" inputmode="tel"></div>
+        </div>
+        <div class="field"><label for="r-email">Email (optional)</label><input id="r-email" type="email" maxlength="120"></div>
+        <div class="field"><label for="r-msg">Anything we should know? (optional)</label><textarea id="r-msg" rows="2" maxlength="500"></textarea></div>
+        <div class="hp" aria-hidden="true"><label>Website <input id="r-website" tabindex="-1" autocomplete="off"></label></div>
+        <button class="btn btn-primary" id="reg-send" type="submit">Send request</button>
+      </div>
+    </form>
+  </div>
+</div></section>
+
 <section id="contact"><div class="wrap">
   <div class="glass" style="padding:34px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between">
     <div><h2 style="margin:0 0 6px">Bring Campusly to your school</h2><p class="sub" style="margin:0">Talk to us and we'll set your school up.</p></div>
@@ -163,7 +211,7 @@
 /* ===== CONFIG: change these ===== */
 const CONFIG = {
   github: { owner: "Waseem-Hassan-Code", repo: "campusly-releases" }, // public repo with the desktop releases
-  apiUrl: "https://api.example.com",                                     // your Campusly API (privacy + delete pages)
+  apiUrl: "https://campusly-api.velmora.win",                                         // your Campusly API (privacy + delete pages)
   playStore: "",                                                          // Play Store link once the app is published
   whatsapp: "923089200174",                                               // number in international form, no +
   email: "hello@example.com",
@@ -173,7 +221,11 @@ const CONFIG = {
 const $ = (id) => document.getElementById(id);
 $("year").textContent = new Date().getFullYear();
 const releases = `https://github.com/${CONFIG.github.owner}/${CONFIG.github.repo}/releases`;
-$("win-dl").href = `${releases}/latest`;
+// The newest installer, straight from GitHub (it always has this name), so the button
+// downloads even when GitHub's lookup below is refused (60 lookups an hour per connection)
+const installer = `${releases}/latest/download/Campusly-Desktop-Setup.exe`;
+$("win-dl").href = installer;
+$("hero-dl").href = installer;
 $("win-all").href = releases;
 $("privacy").href = `${CONFIG.apiUrl}/api/v1/legal/privacy`;
 $("delete").href = `${CONFIG.apiUrl}/api/v1/legal/delete-account`;
@@ -183,12 +235,78 @@ $("email").href = `mailto:${CONFIG.email}`;
 if (CONFIG.playStore) $("play-dl").href = CONFIG.playStore;
 else { $("play-dl").removeAttribute("href"); $("play-dl").style.opacity = .55; $("play-soon").textContent = "Coming soon to Google Play."; }
 
+// ===== Register your school (sent to the Campusly API, approved in the super admin portal) =====
+const SAVED = "campusly.signup";
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+/** 0300 1234567, +92 300 1234567 ... : a Pakistani mobile number (Jazz, Zong, Ufone, Telenor, SCOM) */
+function pkMobile(v) {
+  let d = String(v || "").replace(/[\s\-().]/g, "");
+  if (d.startsWith("+")) d = d.slice(1);
+  if (d.startsWith("00")) d = d.slice(2);
+  if (!/^\d+$/.test(d)) return null;
+  if (d.startsWith("92")) d = d.slice(2); else if (d.startsWith("0")) d = d.slice(1);
+  return /^3(?:[0-4]\d|55)\d{7}$/.test(d) ? "+92" + d : null;
+}
+const regMsg = (cls, html) => ($("reg-msg").innerHTML = html ? `<div class="note ${cls}">${html}</div>` : "");
+const api = (path, init) => fetch(`${CONFIG.apiUrl}/api/v1/school-signups${path}`, { ...init, headers: { "Content-Type": "application/json" } })
+  .then(async (r) => { const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error([].concat(d.message || "Something went wrong").join(", ")); return d; });
+
+function showSaved() {
+  let s = null; try { s = JSON.parse(localStorage.getItem(SAVED) || "null"); } catch (e) {}
+  if (!s) return;
+  $("reg-fields").style.display = "none";
+  regMsg("wait", "Checking your request...");
+  api(`/${s.id}?token=${encodeURIComponent(s.token)}`).then((st) => {
+    if (st.status === "PENDING") {
+      regMsg("wait", `<b>Request sent for ${esc(st.schoolName)}.</b> We'll contact you on WhatsApp soon. You can close this page; come back here to see the answer.<br><a href="#" id="reg-again">Change the details</a>`);
+    } else if (st.status === "REJECTED") {
+      regMsg("err", `We could not approve the request for <b>${esc(st.schoolName)}</b>.${st.rejectReason ? " " + esc(st.rejectReason) : ""}<br><a href="#" id="reg-again">Send a new request</a>`);
+    } else if (st.accessKey) {
+      $("reg-msg").innerHTML = `<div class="note ok"><b>${esc(st.schoolName)} is approved.</b> Write these down now, they are shown once.</div>
+        <div style="font-weight:700">Access key (paste it into Campusly for Windows)</div><div class="keybox">${esc(st.accessKey)}</div>
+        <div class="row2"><div><div style="font-weight:700">School code</div><div class="keybox">${esc(st.schoolCode)}</div></div>
+        <div><div style="font-weight:700">Admin username / password</div><div class="keybox">${esc(st.adminUsername)} / ${esc(st.adminPassword)}</div></div></div>
+        <a class="btn btn-primary" href="${$("win-dl").href}">⬇ Download Campusly for Windows</a>`;
+      api(`/${s.id}/claimed?token=${encodeURIComponent(s.token)}`, { method: "POST" }).catch(() => {});
+      localStorage.removeItem(SAVED);
+    } else {
+      regMsg("ok", `<b>${esc(st.schoolName)} is approved</b> (school code ${esc(st.schoolCode)}). The access key was already shown; ask us on WhatsApp if you need it again.`);
+      localStorage.removeItem(SAVED);
+    }
+    const again = $("reg-again");
+    if (again) again.onclick = (e) => { e.preventDefault(); localStorage.removeItem(SAVED); regMsg(); $("reg-fields").style.display = ""; };
+  }).catch(() => { regMsg("err", "Could not check the request right now. Try again in a moment."); });
+}
+
+$("r-wa").addEventListener("input", () => {
+  const v = $("r-wa").value; $("f-wa").classList.toggle("bad", !!v && !pkMobile(v));
+});
+$("reg-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const val = (id) => $(id).value.trim();
+  const wa = pkMobile(val("r-wa"));
+  if (!val("r-school") || !val("r-city") || !val("r-name")) return regMsg("err", "Enter the school name, city and your name.");
+  if (!wa) { $("f-wa").classList.add("bad"); return regMsg("err", "Enter a valid Pakistani mobile (WhatsApp) number, e.g. 0300 1234567."); }
+  $("reg-send").disabled = true; regMsg("wait", "Sending...");
+  api("", { method: "POST", body: JSON.stringify({
+    schoolName: val("r-school"), city: val("r-city"), address: val("r-address") || undefined, contactName: val("r-name"),
+    whatsapp: wa, phone: val("r-phone") || undefined, email: val("r-email") || undefined,
+    students: val("r-students") ? Number(val("r-students")) : undefined, message: val("r-msg") || undefined,
+    source: "WEBSITE", website: $("r-website").value,
+  }) })
+    .then((r) => { localStorage.setItem(SAVED, JSON.stringify({ id: r.id, token: r.token })); showSaved(); })
+    .catch((err) => regMsg("err", esc(err.message)))
+    .finally(() => { $("reg-send").disabled = false; });
+});
+showSaved();
+
 // Newest installer straight from GitHub Releases
 fetch(`https://api.github.com/repos/${CONFIG.github.owner}/${CONFIG.github.repo}/releases/latest`)
   .then((r) => (r.ok ? r.json() : Promise.reject()))
   .then((rel) => {
     const exe = (rel.assets || []).find((a) => /\.exe$/i.test(a.name) && !/blockmap/i.test(a.name));
     if (!exe) return;
+    // Shows the version and size; links to this release's file (older releases had the version in the name)
     const mb = (exe.size / 1048576).toFixed(0);
     const when = new Date(rel.published_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
     const v = (rel.tag_name || "").replace(/^v/, "");
