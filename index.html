@@ -169,6 +169,27 @@
   .field input::placeholder{color:#9aa6bb}
   .field input:focus{border-color:var(--sky);box-shadow:0 0 0 4px rgba(59,123,232,.14)}
   .field .hint{font-size:12.5px;color:var(--muted)}
+  .field textarea{width:100%;min-height:132px;padding:12px 14px;border-radius:10px;border:1px solid #d3dbea;background:#fff;font:15px/1.5 Inter,sans-serif;color:var(--ink);outline:none;resize:vertical;transition:border-color .15s,box-shadow .15s}
+  .field textarea:focus{border-color:var(--sky);box-shadow:0 0 0 4px rgba(59,123,232,.14)}
+  .field.bad textarea{border-color:#dc2626}
+  /* Contact us */
+  .contact{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:0;border-radius:24px;overflow:hidden;background:#fff;box-shadow:var(--shadow-lg);border:1px solid var(--line);margin-bottom:40px}
+  .contact .side{padding:36px 34px;color:#fff;background:radial-gradient(120% 80% at 0% 0%,rgba(59,123,232,.45),transparent 60%),linear-gradient(160deg,var(--navy),var(--navy-2) 60%,var(--blue));position:relative;overflow:hidden}
+  .contact .side::after{content:"";position:absolute;width:260px;height:260px;right:-90px;bottom:-110px;border-radius:50%;background:radial-gradient(circle,rgba(245,184,61,.28),transparent 65%)}
+  .contact .side h2{color:#fff;margin:10px 0 10px}
+  .contact .side p{color:rgba(255,255,255,.82);margin:0 0 22px}
+  .contact .way{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);margin-bottom:10px;color:#fff;text-decoration:none;transition:background .15s}
+  .contact .way:hover{background:rgba(255,255,255,.14)}
+  .contact .way .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.14);flex:0 0 38px}
+  .contact .way small{display:block;color:rgba(255,255,255,.7);font-size:12.5px}
+  .contact form{padding:34px}
+  .contact .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .contact .sent{display:none;text-align:center;padding:60px 34px}
+  .contact .sent .tick{width:76px;height:76px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;background:#16a34a;color:#fff;box-shadow:0 12px 30px rgba(22,163,74,.35);animation:pop .45s cubic-bezier(.2,.8,.2,1.2) both}
+  .contact .msg{display:none;padding:10px 12px;border-radius:10px;background:#fef2f2;color:#b91c1c;font-size:14px;margin-bottom:14px}
+  .contact .count{font-size:12.5px;color:var(--muted);text-align:right}
+  @keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+  @media (max-width:860px){.contact{grid-template-columns:1fr}.contact .row2{grid-template-columns:1fr}.contact form,.contact .side{padding:26px 22px}}
   .field.bad input{border-color:#dc2626} .field.bad .hint{color:#dc2626}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
   .alert{padding:12px 14px;border-radius:10px;font-size:14px;margin-bottom:16px}
@@ -229,7 +250,7 @@
 <header class="top" id="top">
   <div class="wrap nav">
     <a class="brand" href="#"><span class="mk"><img src="assets/logo-mark.png" alt=""></span>Campusly</a>
-    <nav aria-label="Main"><a href="#features">Features</a><a href="#how">How it works</a><a href="#download">Download</a><a href="#faq">FAQ</a></nav>
+    <nav aria-label="Main"><a href="#features">Features</a><a href="#how">How it works</a><a href="#download">Download</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
     <div class="right">
       <a class="btn btn-outline" id="nav-wa" href="#">Talk to us</a>
       <a class="btn btn-primary" href="#download" data-download><svg class="ico"><use href="#i-download"/></svg>Download</a>
@@ -390,6 +411,34 @@
 
 <section id="contact" style="padding-top:0">
   <div class="wrap">
+    <!-- Contact us: the message goes to the Campusly team (super admin app) -->
+    <div class="contact">
+      <div class="side">
+        <div class="eyebrow" style="color:#f5b83d">Contact us</div>
+        <h2>We'd love to hear from you</h2>
+        <p>Questions about Campusly, pricing or setting up your school? Send us a message and we will reply by email, usually within one working day.</p>
+        <a class="way" id="ct-wa" href="#"><span class="ic"><svg class="ico"><use href="#i-chat"/></svg></span><span>WhatsApp<small id="ct-wa-num">Fastest for a quick question</small></span></a>
+        <a class="way" href="#faq"><span class="ic"><svg class="ico"><use href="#i-plus"/></svg></span><span>Common questions<small>Answers schools often need</small></span></a>
+      </div>
+      <div>
+        <form id="ct-form" novalidate>
+          <div class="msg" id="ct-msg" role="alert"></div>
+          <div class="row2">
+            <div class="field"><label for="ct-name">Your name <em>(optional)</em></label><input id="ct-name" maxlength="80" placeholder="e.g. Ahmed Khan" autocomplete="name"></div>
+            <div class="field" id="f-ct-email"><label for="ct-email">Email</label><input id="ct-email" type="email" maxlength="120" placeholder="you@school.com" autocomplete="email" required><span class="hint">We reply to this address.</span></div>
+          </div>
+          <div class="field" id="f-ct-text"><label for="ct-text">Message</label><textarea id="ct-text" maxlength="3000" placeholder="How can we help?" required></textarea><span class="count" id="ct-count">0 / 3000</span></div>
+          <div class="hp" aria-hidden="true"><label>Website <input id="ct-website" tabindex="-1" autocomplete="off"></label></div>
+          <button class="btn btn-primary btn-lg" type="submit" id="ct-send" style="width:100%;justify-content:center"><svg class="ico"><use href="#i-chat"/></svg><span>Send message</span></button>
+        </form>
+        <div class="sent" id="ct-sent">
+          <div class="tick"><svg class="ico" style="width:36px;height:36px"><use href="#i-check"/></svg></div>
+          <h3 style="margin:0 0 6px">Message sent</h3>
+          <p style="margin:0 0 18px;color:var(--muted)">Thank you. We will reply to <b id="ct-sent-to"></b> soon.</p>
+          <button class="btn btn-outline" type="button" id="ct-again">Send another message</button>
+        </div>
+      </div>
+    </div>
     <div class="band">
       <div style="position:relative;z-index:1;flex:1 1 380px"><h2>Bring Campusly to your school</h2><p>Have a question before you start? Talk to us and we will help you set up.</p></div>
       <div class="acts">
@@ -485,6 +534,41 @@ const CONFIG = {
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 $("year").textContent = new Date().getFullYear();
+
+/* Contact us: sent to the Campusly server, read in the super admin app */
+(() => {
+  const form = $("ct-form"), btn = $("ct-send"), msg = $("ct-msg");
+  const email = $("ct-email"), text = $("ct-text");
+  const okEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+  const say = (t) => { msg.textContent = t; msg.style.display = t ? "block" : "none"; };
+  if (CONFIG.whatsapp) { $("ct-wa").href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Assalam o Alaikum, I have a question about Campusly.")}`; $("ct-wa-num").textContent = "+" + CONFIG.whatsapp.replace(/^(92)(\d{3})/, "$1 $2 "); }
+  else $("ct-wa").style.display = "none";
+  text.addEventListener("input", () => { $("ct-count").textContent = `${text.value.length} / 3000`; $("f-ct-text").classList.remove("bad"); });
+  email.addEventListener("input", () => $("f-ct-email").classList.toggle("bad", !!email.value && !okEmail(email.value)));
+  $("ct-again").addEventListener("click", () => { $("ct-sent").style.display = "none"; form.style.display = "block"; text.value = ""; $("ct-count").textContent = "0 / 3000"; text.focus(); });
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    say("");
+    if (!okEmail(email.value)) { $("f-ct-email").classList.add("bad"); email.focus(); return say("Please enter a valid email address."); }
+    if (text.value.trim().length < 5) { $("f-ct-text").classList.add("bad"); text.focus(); return say("Please write your message."); }
+    btn.disabled = true; btn.querySelector("span").textContent = "Sending...";
+    try {
+      const r = await fetch(`${CONFIG.apiUrl}/api/v1/contact`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: $("ct-name").value.trim(), email: email.value.trim(), message: text.value.trim(), website: $("ct-website").value }),
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(Array.isArray(d.message) ? d.message.join(", ") : d.message || d.error || (r.status === 429 ? "Too many messages. Please try again later or WhatsApp us." : "Could not send. Please try again."));
+      $("ct-sent-to").textContent = email.value.trim();
+      form.style.display = "none"; $("ct-sent").style.display = "block";
+    } catch (err) {
+      say(err instanceof TypeError ? "Could not reach our server. Check your internet, or WhatsApp us instead." : err.message);
+    } finally {
+      btn.disabled = false; btn.querySelector("span").textContent = "Send message";
+    }
+  });
+})();
 
 // Header shadow, mobile menu
 addEventListener("scroll", () => $("top").classList.toggle("scrolled", scrollY > 8), { passive: true });
