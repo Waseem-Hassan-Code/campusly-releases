@@ -63,7 +63,7 @@
   .reg{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;align-items:start}
   .form{padding:28px} .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px} .field label{font-weight:700;font-size:13px;color:var(--muted)}
-  .field input,.field textarea{font:inherit;padding:11px 13px;border-radius:12px;border:1px solid #cfd9ec;background:rgba(255,255,255,.9);color:var(--text);outline:none}
+  .field input,.field textarea{width:100%;min-width:0;font:inherit;padding:11px 13px;border-radius:12px;border:1px solid #cfd9ec;background:rgba(255,255,255,.9);color:var(--text);outline:none}
   .field input:focus,.field textarea:focus{border-color:var(--sky);box-shadow:0 0 0 3px rgba(47,111,209,.15)}
   .field .hint{font-size:12px;color:var(--muted)} .field.bad input{border-color:#dc2626} .field.bad .hint{color:#dc2626}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -71,6 +71,27 @@
   .keybox{font-family:ui-monospace,Consolas,monospace;font-weight:700;word-break:break-all;background:#0b1f47;color:#fff;padding:12px 14px;border-radius:12px;margin:6px 0 12px}
   .perks{padding:28px} .perks li{margin:0 0 10px;color:var(--muted)} .perks b{color:var(--text)}
   @media (max-width:900px){.reg,.row2{grid-template-columns:1fr}}
+  /* download section */
+  .dlwin{padding:30px;display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:start}
+  .dlwin h3{margin:6px 0 6px;font-size:26px;letter-spacing:-.5px}
+  .dlwin .big{font-size:18px;padding:15px 26px}
+  .req{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px;color:var(--muted);font-size:14px} .req li::before{content:"✓  ";color:#16a34a;font-weight:800}
+  .howto{counter-reset:h;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+  .howto li{counter-increment:h;display:flex;gap:12px;align-items:flex-start;color:var(--muted);font-size:14.5px}
+  .howto li::before{content:counter(h);flex:0 0 30px;height:30px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--navy),var(--sky))}
+  .howto b{color:var(--text)}
+  .android{padding:24px 30px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:18px}
+  /* download window */
+  .modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(11,31,71,.45);backdrop-filter:blur(6px)}
+  .modal.open{display:flex}
+  .sheet{width:100%;max-width:560px;max-height:calc(100vh - 36px);overflow:auto;background:#fff;border-radius:24px;box-shadow:0 30px 80px rgba(11,31,71,.35);padding:26px 28px;position:relative}
+  .sheet h3{margin:0 0 4px;font-size:23px;letter-spacing:-.4px} .sheet .sub2{color:var(--muted);margin:0 0 16px;font-size:15px}
+  .x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:10px;border:0;background:#eef2fa;cursor:pointer;font-size:18px;color:var(--muted)}
+  .stepper{display:flex;gap:8px;margin:0 0 18px;padding-right:46px} .stepper span{flex:1;font-size:12.5px;font-weight:700;color:var(--muted);padding-top:8px;border-top:4px solid #e3e9f5}
+  .stepper span.on{color:var(--blue);border-color:var(--sky)} .stepper span.done{color:#16a34a;border-color:#16a34a}
+  .done-box{text-align:center;padding:8px 0 4px} .done-box .tick{width:64px;height:64px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font-size:30px;background:#dcfce7;color:#16a34a}
+  .linkbtn{background:none;border:0;padding:0;color:var(--blue);font-weight:700;cursor:pointer;font:inherit;text-decoration:underline}
+  @media (max-width:900px){.dlwin{grid-template-columns:1fr}}
   footer{padding:40px 0 60px;color:var(--muted);font-size:14px} footer .row{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
   footer a{color:var(--muted)}
   @media (max-width:900px){.hero{grid-template-columns:1fr;padding-top:40px}.phones{height:440px}.phone{width:200px}.grid,.steps,.download{grid-template-columns:1fr}nav .links{display:none}}
@@ -83,7 +104,7 @@
 <nav><div class="bar glass">
   <a class="brand" href="#"><span class="mk"><img src="assets/logo-mark.png" alt=""></span>Campusly</a>
   <div class="links"><a href="#features">Features</a><a href="#how">How it works</a><a href="#download">Download</a><a href="#register">Register</a><a href="#faq">FAQ</a></div>
-  <a class="btn btn-primary" href="#download">Download</a>
+  <a class="btn btn-primary" href="#download" data-download>Download</a>
 </div></nav>
 
 <header class="wrap hero">
@@ -92,7 +113,7 @@
     <h1>Run your school, <em>even without internet</em>.</h1>
     <p class="lead">Campusly keeps students, fees, attendance, results and certificates on your school computer, syncs everything online, and gives teachers and families a mobile app.</p>
     <div class="cta">
-      <a class="btn btn-primary" id="hero-dl" href="#download">⬇ Download for Windows</a>
+      <a class="btn btn-primary" id="hero-dl" href="#download" data-download>⬇ Download for Windows</a>
       <a class="btn btn-ghost" href="#register">Register your school</a>
     </div>
     <p class="meta" id="hero-meta">Free updates, installed automatically.</p>
@@ -128,23 +149,37 @@
 </div></section>
 
 <section id="download"><div class="wrap">
-  <h2>Download</h2>
-  <p class="sub">New versions install themselves in the background. Your data stays on your computer and online.</p>
-  <div class="download">
-    <div class="dl glass">
+  <h2>Download Campusly</h2>
+  <p class="sub">One program for the school office. Tell us about your school, download, and you are ready to go.</p>
+  <div class="dlwin glass">
+    <div>
       <span class="pill" id="win-version">Windows 10 and 11</span>
       <h3>Campusly Desktop for Windows</h3>
-      <p id="win-detail">For the school office. Works without internet.</p>
-      <div><a class="btn btn-primary" id="win-dl" href="#">⬇ Download installer</a></div>
-      <p style="font-size:13px"><a id="win-all" href="#">All versions and what's new</a></p>
+      <p style="margin:0;color:var(--muted)" id="win-detail">For the school office. Works without internet and syncs online by itself.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px">
+        <a class="btn btn-primary big" id="win-dl" href="#download" data-download>⬇ Download for Windows</a>
+        <a id="win-all" href="#" style="font-size:14px;color:var(--muted)">All versions and what's new</a>
+      </div>
+      <ul class="req">
+        <li>Windows 10 or 11 (64-bit)</li>
+        <li>4 GB memory, 1 GB free disk space</li>
+        <li>Internet only to set up and to sync; works offline every day</li>
+        <li>Free updates that install themselves</li>
+      </ul>
     </div>
-    <div class="dl glass">
-      <span class="pill">Android</span>
-      <h3>Campusly app</h3>
-      <p>For students, parents and teachers. Find your school with the code the office gives you.</p>
-      <div><a class="btn btn-ghost" id="play-dl" href="#">▶ Get it on Google Play</a></div>
-      <p style="font-size:13px" id="play-soon"></p>
+    <div>
+      <div style="font-weight:800;margin-bottom:12px">Getting started</div>
+      <ol class="howto">
+        <li><span><b>Tell us about your school.</b> A short form when you click Download.</span></li>
+        <li><span><b>Install</b> the file you downloaded (Campusly-Desktop-Setup.exe).</span></li>
+        <li><span><b>We send your access key</b> on WhatsApp once your school is approved. Paste it into the program.</span></li>
+        <li><span><b>Add your students</b> and invite families to the mobile app with your school code.</span></li>
+      </ol>
     </div>
+  </div>
+  <div class="android glass">
+    <div><span class="pill">Android</span><h3 style="margin:8px 0 4px">Campusly app for students, parents and teachers</h3><p style="margin:0;color:var(--muted)">Each person signs up with the school email the office gives them.</p></div>
+    <div><a class="btn btn-ghost" id="play-dl" href="#">▶ Get it on Google Play</a><p style="font-size:13px;margin:6px 0 0;color:var(--muted)" id="play-soon"></p></div>
   </div>
 </div></section>
 
@@ -202,6 +237,47 @@
   </div>
 </div></section>
 
+<div class="modal" id="dl-modal" role="dialog" aria-modal="true" aria-labelledby="dl-title">
+  <div class="sheet">
+    <button class="x" type="button" id="dl-close" aria-label="Close">✕</button>
+    <div class="stepper"><span id="st-1" class="on">1. Your school</span><span id="st-2">2. Download</span></div>
+    <div id="dl-step1">
+      <h3 id="dl-title">Tell us about your school</h3>
+      <p class="sub2">So we can set your school up and send your access key. It takes a minute.</p>
+      <form id="dl-form" novalidate>
+        <div id="dl-msg"></div>
+        <div class="field"><label for="d-school">School name</label><input id="d-school" required maxlength="120" placeholder="e.g. Iqra Model School" autocomplete="organization"></div>
+        <div class="row2">
+          <div class="field"><label for="d-city">City</label><input id="d-city" required maxlength="60" autocomplete="address-level2"></div>
+          <div class="field"><label for="d-students">Students (about)</label><input id="d-students" type="number" min="1" max="20000" inputmode="numeric"></div>
+        </div>
+        <div class="field"><label for="d-name">Your full name</label><input id="d-name" required maxlength="80" autocomplete="name"></div>
+        <div class="row2">
+          <div class="field" id="f-dwa"><label for="d-wa">WhatsApp number</label><input id="d-wa" required inputmode="tel" placeholder="0300 1234567" autocomplete="tel"><span class="hint">We send your access key here.</span></div>
+          <div class="field"><label for="d-email">Email (optional)</label><input id="d-email" type="email" maxlength="120" autocomplete="email"></div>
+        </div>
+        <div class="hp" aria-hidden="true"><label>Website <input id="d-website" tabindex="-1" autocomplete="off"></label></div>
+        <button class="btn btn-primary" id="dl-send" type="submit" style="width:100%;justify-content:center">Continue to download</button>
+      </form>
+    </div>
+    <div id="dl-step2" style="display:none">
+      <div class="done-box">
+        <div class="tick">✓</div>
+        <h3>Your download is starting</h3>
+        <p class="sub2" id="dl-who"></p>
+        <a class="btn btn-primary" id="dl-again" href="#">⬇ Download again</a>
+        <p style="font-size:13px;color:var(--muted);margin:10px 0 0" id="dl-size"></p>
+      </div>
+      <ol class="howto" style="margin-top:18px">
+        <li><span><b>Open the downloaded file</b> and follow the setup. Windows may ask "Do you want to allow this app?": choose <b>Yes</b>.</span></li>
+        <li><span><b>Wait for your access key</b> on WhatsApp. We check every request.</span></li>
+        <li><span><b>Paste the key</b> into Campusly when it opens. That's all.</span></li>
+      </ol>
+    </div>
+  </div>
+</div>
+<iframe id="dl-frame" title="download" style="display:none"></iframe>
+
 <footer><div class="wrap row">
   <span>© <span id="year"></span> Campusly</span>
   <span><a id="privacy" href="#">Privacy policy</a> · <a id="delete" href="#">Delete an app account</a></span>
@@ -223,9 +299,8 @@ $("year").textContent = new Date().getFullYear();
 const releases = `https://github.com/${CONFIG.github.owner}/${CONFIG.github.repo}/releases`;
 // The newest installer, straight from GitHub (it always has this name), so the button
 // downloads even when GitHub's lookup below is refused (60 lookups an hour per connection)
-const installer = `${releases}/latest/download/Campusly-Desktop-Setup.exe`;
-$("win-dl").href = installer;
-$("hero-dl").href = installer;
+let installer = `${releases}/latest/download/Campusly-Desktop-Setup.exe`;
+let installerSize = "";
 $("win-all").href = releases;
 $("privacy").href = `${CONFIG.apiUrl}/api/v1/legal/privacy`;
 $("delete").href = `${CONFIG.apiUrl}/api/v1/legal/delete-account`;
@@ -266,7 +341,7 @@ function showSaved() {
         <div style="font-weight:700">Access key (paste it into Campusly for Windows)</div><div class="keybox">${esc(st.accessKey)}</div>
         <div class="row2"><div><div style="font-weight:700">School code</div><div class="keybox">${esc(st.schoolCode)}</div></div>
         <div><div style="font-weight:700">Admin username / password</div><div class="keybox">${esc(st.adminUsername)} / ${esc(st.adminPassword)}</div></div></div>
-        <a class="btn btn-primary" href="${$("win-dl").href}">⬇ Download Campusly for Windows</a>`;
+        <a class="btn btn-primary" href="#download" data-download>⬇ Download Campusly for Windows</a>`;
       api(`/${s.id}/claimed?token=${encodeURIComponent(s.token)}`, { method: "POST" }).catch(() => {});
       localStorage.removeItem(SAVED);
     } else {
@@ -294,11 +369,85 @@ $("reg-form").addEventListener("submit", (e) => {
     students: val("r-students") ? Number(val("r-students")) : undefined, message: val("r-msg") || undefined,
     source: "WEBSITE", website: $("r-website").value,
   }) })
-    .then((r) => { localStorage.setItem(SAVED, JSON.stringify({ id: r.id, token: r.token })); showSaved(); })
+    .then((r) => {
+      localStorage.setItem(SAVED, JSON.stringify({ id: r.id, token: r.token }));
+      localStorage.setItem(ASKED, JSON.stringify({ school: val("r-school") }));
+      showSaved();
+    })
     .catch((err) => regMsg("err", esc(err.message)))
     .finally(() => { $("reg-send").disabled = false; });
 });
 showSaved();
+
+// ===== Download window: tell us about your school, then the download starts =====
+const ASKED = "campusly.downloadDetails";
+const modal = $("dl-modal");
+const dlMsg = (cls, html) => ($("dl-msg").innerHTML = html ? `<div class="note ${cls}">${html}</div>` : "");
+function startDownload() {
+  // A hidden frame downloads without leaving the page (GitHub sends the file as an attachment)
+  $("dl-frame").src = installer;
+  $("dl-again").href = installer;
+  $("dl-size").textContent = installerSize;
+}
+function step(n, who) {
+  $("dl-step1").style.display = n === 1 ? "" : "none";
+  $("dl-step2").style.display = n === 2 ? "" : "none";
+  $("st-1").className = n === 1 ? "on" : "done";
+  $("st-2").className = n === 2 ? "on" : "";
+  if (n === 2) {
+    $("dl-who").textContent = who ? `Thank you. We have the details for ${who} and will contact you on WhatsApp.` : "Thank you.";
+    startDownload();
+  }
+}
+function openDownload(e) {
+  if (e) e.preventDefault();
+  let known = null;
+  let registered = null;
+  try { known = JSON.parse(localStorage.getItem(ASKED) || "null"); registered = localStorage.getItem(SAVED); } catch (err) {}
+  modal.classList.add("open");
+  document.body.style.overflow = "hidden";
+  // Already told us (here or with the Register form on this computer): straight to the download
+  if ((known && known.school) || registered) step(2, known && known.school ? known.school : "your school");
+  else { step(1); dlMsg(); setTimeout(() => $("d-school").focus(), 50); }
+}
+function closeDownload() {
+  modal.classList.remove("open");
+  document.body.style.overflow = "";
+}
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-download]");
+  if (t) openDownload(e);
+});
+$("dl-close").onclick = closeDownload;
+modal.addEventListener("click", (e) => { if (e.target === modal) closeDownload(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && modal.classList.contains("open")) closeDownload(); });
+$("d-wa").addEventListener("input", () => { const v = $("d-wa").value; $("f-dwa").classList.toggle("bad", !!v && !pkMobile(v)); });
+$("dl-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const val = (id) => $(id).value.trim();
+  const wa = pkMobile(val("d-wa"));
+  if (!val("d-school") || !val("d-city") || !val("d-name")) return dlMsg("err", "Enter the school name, city and your name.");
+  if (!wa) { $("f-dwa").classList.add("bad"); return dlMsg("err", "Enter a valid Pakistani mobile (WhatsApp) number, e.g. 0300 1234567."); }
+  $("dl-send").disabled = true; dlMsg("wait", "Sending...");
+  api("", { method: "POST", body: JSON.stringify({
+    schoolName: val("d-school"), city: val("d-city"), contactName: val("d-name"), whatsapp: wa,
+    email: val("d-email") || undefined, students: val("d-students") ? Number(val("d-students")) : undefined,
+    message: "Downloaded Campusly for Windows from the website", source: "WEBSITE", website: $("d-website").value,
+  }) })
+    .then((r) => {
+      localStorage.setItem(ASKED, JSON.stringify({ school: val("d-school") }));
+      // The Register section shows the request's answer too
+      localStorage.setItem(SAVED, JSON.stringify({ id: r.id, token: r.token }));
+      showSaved();
+      step(2, val("d-school"));
+    })
+    .catch((err) => {
+      // Never stop a download because our server is busy: they can still get the program
+      dlMsg("err", `${esc(err.message)}<br><button type="button" class="linkbtn" id="dl-anyway">Download anyway</button> and register later.`);
+      $("dl-anyway").onclick = () => step(2, "");
+    })
+    .finally(() => { $("dl-send").disabled = false; });
+});
 
 // Newest installer straight from GitHub Releases
 fetch(`https://api.github.com/repos/${CONFIG.github.owner}/${CONFIG.github.repo}/releases/latest`)
@@ -310,8 +459,8 @@ fetch(`https://api.github.com/repos/${CONFIG.github.owner}/${CONFIG.github.repo}
     const mb = (exe.size / 1048576).toFixed(0);
     const when = new Date(rel.published_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
     const v = (rel.tag_name || "").replace(/^v/, "");
-    $("win-dl").href = exe.browser_download_url;
-    $("hero-dl").href = exe.browser_download_url;
+    installer = exe.browser_download_url;
+    installerSize = `Version ${v} · ${mb} MB`;
     $("win-version").textContent = `Version ${v} · Windows 10 and 11`;
     $("win-detail").textContent = `For the school office. Works without internet. ${mb} MB, released ${when}.`;
     $("hero-meta").textContent = `Version ${v} · ${mb} MB · free updates, installed automatically.`;
