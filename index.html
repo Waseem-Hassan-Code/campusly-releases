@@ -3,317 +3,529 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Campusly · School management that works offline</title>
-<meta name="description" content="Campusly: school management software for Windows that works without internet and syncs online, with a mobile app for students, parents and teachers.">
+<title>Campusly · School management software that works offline</title>
+<meta name="description" content="Campusly is school management software for Windows that works without internet and syncs online, with a mobile app for students, parents and teachers.">
 <link rel="icon" href="assets/favicon.png">
-<meta property="og:title" content="Campusly · Your school, in your pocket">
-<meta property="og:description" content="Students, fees, attendance, results and certificates on your school computer, with a mobile app for families and teachers.">
+<meta property="og:title" content="Campusly · School management that works offline">
+<meta property="og:description" content="Admissions, fees, attendance, exams and certificates on your school computer, with a mobile app for families and teachers.">
 <meta property="og:image" content="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  /* ---- settings people change: see the CONFIG block at the bottom of the page ---- */
-  :root{--navy:#0b1f47;--blue:#1a4a9c;--sky:#2f6fd1;--gold:#f5b83d;--text:#0b1b3a;--muted:#5b6b86;--glass:rgba(255,255,255,.66);--edge:rgba(255,255,255,.9)}
-  *{box-sizing:border-box} html{scroll-behavior:smooth}
-  body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);line-height:1.55;
-       background:linear-gradient(180deg,#f4f7fd 0%,#e7eefb 100%);overflow-x:hidden}
-  a{color:inherit}
-  .blob{position:fixed;border-radius:50%;filter:blur(80px);z-index:-1;opacity:.55}
-  .b1{width:520px;height:520px;background:#7aa7ff;top:-160px;left:-160px}
-  .b2{width:460px;height:460px;background:#c4b5fd;top:30%;right:-180px}
-  .b3{width:420px;height:420px;background:#fde68a;bottom:-180px;left:20%}
-  .wrap{max-width:1140px;margin:0 auto;padding:0 22px}
-  .glass{background:var(--glass);border:1px solid var(--edge);border-radius:24px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-         box-shadow:0 14px 40px rgba(11,31,71,.08)}
-  /* nav */
-  nav{position:sticky;top:12px;z-index:10;margin:12px auto 0;max-width:1140px;padding:0 22px}
-  nav .bar{display:flex;align-items:center;gap:18px;padding:10px 14px 10px 12px}
-  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:20px}
-  .brand .mk{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--navy),var(--blue),var(--sky));display:grid;place-items:center}
-  .brand .mk img{width:28px;height:28px}
-  nav .links{display:flex;gap:18px;margin-left:auto;font-weight:600;font-size:15px} nav .links a{text-decoration:none;color:var(--muted)} nav .links a:hover{color:var(--text)}
-  .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 20px;border-radius:14px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px}
-  .btn-primary{color:#fff;background:linear-gradient(135deg,var(--navy),var(--blue) 55%,var(--sky));box-shadow:0 10px 26px rgba(31,95,207,.35)}
-  .btn-primary:hover{filter:brightness(1.08)}
-  .btn-ghost{background:rgba(255,255,255,.75);border:1px solid var(--edge);color:var(--text)}
-  .btn small{display:block;font-weight:600;opacity:.8;font-size:12px}
-  nav .btn{padding:9px 16px;font-size:14px}
+  :root{
+    --navy:#0b1f47;--navy-2:#122c63;--blue:#1d4fb3;--sky:#3b7be8;--gold:#f5b83d;
+    --ink:#0e1a33;--text:#33415c;--muted:#64748b;--line:#e3e8f2;--soft:#f5f7fc;--white:#fff;
+    --radius:16px;--shadow:0 1px 2px rgba(14,26,51,.06),0 8px 24px rgba(14,26,51,.06);
+    --shadow-lg:0 24px 60px rgba(11,31,71,.18);
+  }
+  *{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);background:var(--white);line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;color:var(--ink);margin:0;letter-spacing:-.02em}
+  a{color:inherit;text-decoration:none} img{max-width:100%;display:block}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  .ico{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 22px;border-radius:12px;font:600 15px/1 Inter,system-ui,sans-serif;border:1px solid transparent;cursor:pointer;transition:background .15s,box-shadow .15s,transform .15s;white-space:nowrap}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--blue);color:#fff;box-shadow:0 6px 18px rgba(29,79,179,.28)} .btn-primary:hover{background:#1a46a0}
+  .btn-dark{background:var(--navy);color:#fff} .btn-dark:hover{background:var(--navy-2)}
+  .btn-outline{background:#fff;color:var(--ink);border-color:var(--line)} .btn-outline:hover{border-color:#c9d3e6;background:var(--soft)}
+  .btn-light{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.28)} .btn-light:hover{background:rgba(255,255,255,.2)}
+  .btn-lg{height:54px;padding:0 26px;font-size:16px}
+  .btn[disabled]{opacity:.6;cursor:default}
+
+  /* header */
+  header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+  header.top.scrolled{border-bottom-color:var(--line)}
+  .nav{display:flex;align-items:center;height:72px;gap:28px}
+  .brand{display:flex;align-items:center;gap:10px;font:800 20px "Plus Jakarta Sans",sans-serif;color:var(--ink)}
+  .brand .mk{width:36px;height:36px;border-radius:10px;background:linear-gradient(140deg,var(--navy),var(--blue));display:grid;place-items:center}
+  .brand .mk img{width:26px;height:26px}
+  .nav nav{display:flex;gap:26px;margin-left:12px} .nav nav a{font-weight:500;font-size:15px;color:var(--muted)} .nav nav a:hover{color:var(--ink)}
+  .nav .right{margin-left:auto;display:flex;gap:10px;align-items:center}
+  .nav .btn{height:42px;padding:0 18px;font-size:14.5px}
+  .menu-btn{display:none;margin-left:auto;width:42px;height:42px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;align-items:center;justify-content:center}
+  .mobile-nav{display:none;border-top:1px solid var(--line);padding:10px 24px 18px;background:#fff}
+  .mobile-nav a{display:block;padding:10px 0;font-weight:500;color:var(--ink)}
+  .mobile-nav.open{display:block}
+
   /* hero */
-  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:70px 0 40px}
-  .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid var(--edge);font-weight:700;font-size:13px;color:var(--blue)}
-  h1{font-size:clamp(36px,5vw,58px);line-height:1.05;letter-spacing:-1.5px;margin:18px 0 16px}
-  h1 em{font-style:normal;background:linear-gradient(90deg,var(--blue),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .lead{font-size:19px;color:var(--muted);max-width:560px}
-  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px} .meta{color:var(--muted);font-size:13px;margin-top:12px}
-  .phones{position:relative;height:540px}
-  .phone{position:absolute;width:250px;border-radius:34px;padding:8px;background:#0b1f47;box-shadow:0 30px 70px rgba(11,31,71,.3)}
-  .phone img{width:100%;display:block;border-radius:27px}
-  .p1{left:4%;top:40px;transform:rotate(-6deg)} .p2{left:34%;top:0;z-index:2} .p3{right:0;top:60px;transform:rotate(6deg)}
+  .hero{position:relative;overflow:hidden;background:radial-gradient(1200px 500px at 85% -10%,#e5edff 0%,transparent 60%),radial-gradient(900px 500px at -10% 110%,#fff4dc 0%,transparent 55%),#fff}
+  .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-top:72px;padding-bottom:84px}
+  .tag{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:999px;background:#eef3ff;color:var(--blue);font:600 13px Inter,sans-serif}
+  .tag b{background:var(--blue);color:#fff;border-radius:999px;padding:2px 8px;font-size:11.5px;letter-spacing:.02em}
+  .hero h1{font-size:clamp(38px,5.2vw,60px);line-height:1.04;margin:20px 0 18px;font-weight:800}
+  .hero h1 span{color:var(--blue)}
+  .hero p.lead{font-size:19px;color:var(--muted);max-width:540px;margin:0}
+  .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .checks{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;color:var(--muted);font-size:14.5px}
+  .checks span{display:inline-flex;align-items:center;gap:8px} .checks .ico{width:18px;height:18px;color:#16a34a;stroke-width:2.4}
+  .stage{position:relative;height:560px}
+  .phone{position:absolute;width:238px;border-radius:38px;padding:9px;background:#0d1b3a;box-shadow:var(--shadow-lg)}
+  .phone img{border-radius:30px}
+  .phone.p1{left:0;top:70px;transform:rotate(-5deg)} .phone.p2{left:50%;top:0;transform:translateX(-50%);z-index:2;width:258px} .phone.p3{right:0;top:84px;transform:rotate(5deg)}
+  .float{position:absolute;z-index:3;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:12px 14px;display:flex;gap:10px;align-items:center;font-size:13.5px;color:var(--ink);font-weight:600}
+  .float small{display:block;color:var(--muted);font-weight:500;font-size:12px}
+  .float .dot{width:34px;height:34px;border-radius:10px;display:grid;place-items:center}
+  .float.f1{left:-8px;bottom:70px} .float.f2{right:-6px;top:26px}
+
   /* sections */
-  section{padding:60px 0} h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-1px;margin:0 0 10px} .sub{color:var(--muted);font-size:17px;max-width:640px;margin:0 0 30px}
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .card{padding:24px} .card h3{margin:14px 0 6px;font-size:18px} .card p{margin:0;color:var(--muted)}
-  .ic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:22px}
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
-  .step{padding:26px;position:relative} .step::before{counter-increment:s;content:counter(s);position:absolute;top:18px;right:20px;font-size:42px;font-weight:800;color:rgba(26,74,156,.12)}
-  .download{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  .dl{padding:28px;display:flex;flex-direction:column;gap:12px} .dl h3{margin:0;font-size:22px} .dl p{margin:0;color:var(--muted)}
-  .pill{display:inline-block;align-self:flex-start;padding:3px 10px;border-radius:999px;background:#e0eaff;color:var(--blue);font-weight:700;font-size:12px}
-  details{padding:18px 22px;margin-bottom:12px} summary{font-weight:700;cursor:pointer;list-style:none} summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";float:right;font-size:20px;color:var(--blue)} details[open] summary::after{content:"–"} details p{color:var(--muted);margin:10px 0 0}
-  /* register */
-  .reg{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;align-items:start}
-  .form{padding:28px} .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px} .field label{font-weight:700;font-size:13px;color:var(--muted)}
-  .field input,.field textarea{width:100%;min-width:0;font:inherit;padding:11px 13px;border-radius:12px;border:1px solid #cfd9ec;background:rgba(255,255,255,.9);color:var(--text);outline:none}
-  .field input:focus,.field textarea:focus{border-color:var(--sky);box-shadow:0 0 0 3px rgba(47,111,209,.15)}
-  .field .hint{font-size:12px;color:var(--muted)} .field.bad input{border-color:#dc2626} .field.bad .hint{color:#dc2626}
-  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-  .note{padding:12px 14px;border-radius:12px;font-size:14px;margin-bottom:12px} .note.err{background:#fee2e2;color:#7f1d1d} .note.ok{background:#dcfce7;color:#14532d} .note.wait{background:#fff7e6;color:#7c4a03}
-  .keybox{font-family:ui-monospace,Consolas,monospace;font-weight:700;word-break:break-all;background:#0b1f47;color:#fff;padding:12px 14px;border-radius:12px;margin:6px 0 12px}
-  .perks{padding:28px} .perks li{margin:0 0 10px;color:var(--muted)} .perks b{color:var(--text)}
-  @media (max-width:900px){.reg,.row2{grid-template-columns:1fr}}
-  /* download section */
-  .dlwin{padding:30px;display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:start}
-  .dlwin h3{margin:6px 0 6px;font-size:26px;letter-spacing:-.5px}
-  .dlwin .big{font-size:18px;padding:15px 26px}
-  .req{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px;color:var(--muted);font-size:14px} .req li::before{content:"✓  ";color:#16a34a;font-weight:800}
-  .howto{counter-reset:h;list-style:none;padding:0;margin:0;display:grid;gap:12px}
-  .howto li{counter-increment:h;display:flex;gap:12px;align-items:flex-start;color:var(--muted);font-size:14.5px}
-  .howto li::before{content:counter(h);flex:0 0 30px;height:30px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--navy),var(--sky))}
-  .howto b{color:var(--text)}
-  .android{padding:24px 30px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:18px}
+  section{padding:96px 0}
+  .head{max-width:680px;margin:0 0 48px} .head.center{margin:0 auto 52px;text-align:center}
+  .eyebrow{font:700 13px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+  .head h2{font-size:clamp(30px,3.6vw,42px);line-height:1.12;font-weight:800}
+  .head p{font-size:18px;color:var(--muted);margin:14px 0 0}
+  .soft{background:var(--soft)}
+
+  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+  .strip .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+  .stat{padding:28px 20px;text-align:center} .stat + .stat{border-left:1px solid var(--line)}
+  .stat b{display:block;font:800 26px "Plus Jakarta Sans",sans-serif;color:var(--ink)} .stat span{font-size:14px;color:var(--muted)}
+
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .feature{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:box-shadow .2s,border-color .2s}
+  .feature:hover{box-shadow:var(--shadow);border-color:#d5ddec}
+  .feature .fi{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;margin-bottom:18px}
+  .feature h3{font-size:18px;margin-bottom:8px} .feature p{margin:0;color:var(--muted);font-size:15px}
+
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .panel{border-radius:20px;padding:36px;border:1px solid var(--line);background:#fff}
+  .panel.dark{background:linear-gradient(150deg,var(--navy),var(--navy-2) 60%,#1b3f8c);color:#c9d6f2;border:0}
+  .panel.dark h3{color:#fff}
+  .panel h3{font-size:24px;margin:14px 0 10px}
+  .panel .pill{display:inline-flex;align-items:center;gap:8px;font:600 12.5px Inter,sans-serif;padding:5px 11px;border-radius:999px;background:#eef3ff;color:var(--blue)}
+  .panel.dark .pill{background:rgba(255,255,255,.12);color:#fff}
+  .list{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+  .list li{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+  .list .ico{width:20px;height:20px;margin-top:2px;color:#16a34a;stroke-width:2.4} .panel.dark .list .ico{color:var(--gold)}
+
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:step}
+  .stepc{position:relative;padding:26px;border-radius:var(--radius);background:#fff;border:1px solid var(--line)}
+  .stepc .n{width:36px;height:36px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 15px Inter,sans-serif;margin-bottom:16px}
+  .stepc h3{font-size:17px;margin-bottom:8px} .stepc p{margin:0;color:var(--muted);font-size:14.5px}
+
+  .dlcard{display:grid;grid-template-columns:1.15fr .85fr;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff;box-shadow:var(--shadow)}
+  .dlcard .main{padding:40px}
+  .dlcard .side{padding:40px;background:var(--soft);border-left:1px solid var(--line)}
+  .os{display:inline-flex;align-items:center;gap:8px;font:600 13px Inter,sans-serif;color:var(--muted)}
+  .dlcard h3{font-size:28px;margin:10px 0 8px} .dlcard .meta{color:var(--muted);font-size:15px;margin:0 0 24px}
+  .dlrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .dlrow a.small{font-size:14px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+  .reqs{display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line);font-size:14px}
+  .reqs div{display:flex;gap:10px;align-items:center} .reqs .ico{width:18px;height:18px;color:var(--blue)}
+  .side h4{font-size:15px;margin-bottom:16px}
+  .timeline{list-style:none;padding:0;margin:0;display:grid;gap:18px}
+  .timeline li{display:grid;grid-template-columns:28px 1fr;gap:12px;font-size:14.5px;color:var(--muted)}
+  .timeline li b{display:block;color:var(--ink);font-weight:600}
+  .timeline .k{width:28px;height:28px;border-radius:50%;border:2px solid var(--blue);color:var(--blue);display:grid;place-items:center;font:700 12.5px Inter,sans-serif;background:#fff}
+  .android{margin-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:24px 28px;border:1px solid var(--line);border-radius:18px;background:#fff}
+  .android .t{display:flex;gap:16px;align-items:center}
+  .android .ai{width:48px;height:48px;border-radius:12px;background:#e9f9ef;color:#16a34a;display:grid;place-items:center}
+  .android h4{font-size:17px} .android p{margin:2px 0 0;color:var(--muted);font-size:14.5px}
+
+  .faq{max-width:800px;margin:0 auto}
+  .faq details{border-bottom:1px solid var(--line);padding:20px 4px}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font:600 17px "Plus Jakarta Sans",sans-serif;color:var(--ink)}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary .ico{transition:transform .2s;color:var(--muted)} .faq details[open] summary .ico{transform:rotate(45deg)}
+  .faq details p{margin:12px 0 0;color:var(--muted);font-size:15.5px}
+
+  .band{border-radius:24px;padding:52px;background:linear-gradient(140deg,var(--navy) 0%,var(--navy-2) 55%,var(--blue) 100%);color:#c9d6f2;display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:space-between;position:relative;overflow:hidden}
+  .band::after{content:"";position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,rgba(245,184,61,.25),transparent 65%)}
+  .band h2{color:#fff;font-size:clamp(26px,3vw,36px)} .band p{margin:10px 0 0;font-size:17px;max-width:520px}
+  .band .acts{display:flex;flex-wrap:wrap;gap:12px;position:relative;z-index:1}
+
+  footer{border-top:1px solid var(--line);padding:56px 0 36px;font-size:14.5px;color:var(--muted)}
+  footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+  footer h5{font:700 13px Inter,sans-serif;color:var(--ink);text-transform:uppercase;letter-spacing:.06em;margin:0 0 14px}
+  footer .cols a{display:block;padding:4px 0} footer .cols a:hover{color:var(--ink)} footer .cols a.brand{display:flex;padding:0}
+  footer .bottom{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13.5px}
+
   /* download window */
-  .modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(11,31,71,.45);backdrop-filter:blur(6px)}
-  .modal.open{display:flex}
-  .sheet{width:100%;max-width:560px;max-height:calc(100vh - 36px);overflow:auto;background:#fff;border-radius:24px;box-shadow:0 30px 80px rgba(11,31,71,.35);padding:26px 28px;position:relative}
-  .sheet h3{margin:0 0 4px;font-size:23px;letter-spacing:-.4px} .sheet .sub2{color:var(--muted);margin:0 0 16px;font-size:15px}
-  .x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:10px;border:0;background:#eef2fa;cursor:pointer;font-size:18px;color:var(--muted)}
-  .stepper{display:flex;gap:8px;margin:0 0 18px;padding-right:46px} .stepper span{flex:1;font-size:12.5px;font-weight:700;color:var(--muted);padding-top:8px;border-top:4px solid #e3e9f5}
-  .stepper span.on{color:var(--blue);border-color:var(--sky)} .stepper span.done{color:#16a34a;border-color:#16a34a}
-  .done-box{text-align:center;padding:8px 0 4px} .done-box .tick{width:64px;height:64px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font-size:30px;background:#dcfce7;color:#16a34a}
-  .linkbtn{background:none;border:0;padding:0;color:var(--blue);font-weight:700;cursor:pointer;font:inherit;text-decoration:underline}
-  @media (max-width:900px){.dlwin{grid-template-columns:1fr}}
-  footer{padding:40px 0 60px;color:var(--muted);font-size:14px} footer .row{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
-  footer a{color:var(--muted)}
-  @media (max-width:900px){.hero{grid-template-columns:1fr;padding-top:40px}.phones{height:440px}.phone{width:200px}.grid,.steps,.download{grid-template-columns:1fr}nav .links{display:none}}
-  @media (max-width:520px){.p1,.p3{display:none}.p2{left:50%;transform:translateX(-50%)}}
+  .modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(9,18,40,.55);backdrop-filter:blur(4px)}
+  .modal.open{display:flex;animation:fade .18s ease}
+  @keyframes fade{from{opacity:0}to{opacity:1}} @keyframes rise{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+  .dialog{width:100%;max-width:880px;max-height:calc(100vh - 40px);overflow:auto;background:#fff;border-radius:22px;box-shadow:0 40px 100px rgba(9,18,40,.4);display:grid;grid-template-columns:.85fr 1.15fr;animation:rise .22s ease}
+  .dialog .aside{background:linear-gradient(160deg,var(--navy),var(--navy-2) 60%,#1b3f8c);color:#c9d6f2;padding:34px;display:flex;flex-direction:column;gap:22px;position:relative;overflow:hidden}
+  .dialog .aside::after{content:"";position:absolute;left:-60px;bottom:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(245,184,61,.22),transparent 65%)}
+  .dialog .aside h3{color:#fff;font-size:22px;line-height:1.25}
+  .dialog .aside .list{margin:0} .dialog .aside .list li{font-size:14.5px} .dialog .aside .list .ico{color:var(--gold)}
+  .dialog .aside .ver{margin-top:auto;font-size:13px;color:#9fb2d9;position:relative;z-index:1}
+  .dialog .body{padding:34px 36px;position:relative}
+  .close{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;color:var(--muted)}
+  .close:hover{background:var(--soft);color:var(--ink)}
+  .progress{display:flex;align-items:center;gap:10px;margin:0 50px 22px 0;font:600 13px Inter,sans-serif;color:var(--muted)}
+  .progress .s{display:flex;align-items:center;gap:8px} .progress .s i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;border:2px solid var(--line);background:#fff}
+  .progress .s.on{color:var(--ink)} .progress .s.on i{border-color:var(--blue);background:var(--blue);color:#fff}
+  .progress .s.done i{border-color:#16a34a;background:#16a34a;color:#fff}
+  .progress .bar{flex:1;height:2px;background:var(--line);max-width:60px}
+  .body h3{font-size:22px} .body .intro{color:var(--muted);margin:6px 0 22px;font-size:15px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+  .field label{font:600 13.5px Inter,sans-serif;color:var(--ink)} .field label em{font-style:normal;color:var(--muted);font-weight:500}
+  .field input{width:100%;min-width:0;height:46px;padding:0 14px;border-radius:10px;border:1px solid #d3dbea;background:#fff;font:15px Inter,sans-serif;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s}
+  .field input::placeholder{color:#9aa6bb}
+  .field input:focus{border-color:var(--sky);box-shadow:0 0 0 4px rgba(59,123,232,.14)}
+  .field .hint{font-size:12.5px;color:var(--muted)}
+  .field.bad input{border-color:#dc2626} .field.bad .hint{color:#dc2626}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .alert{padding:12px 14px;border-radius:10px;font-size:14px;margin-bottom:16px}
+  .alert.err{background:#fef2f2;color:#991b1b;border:1px solid #fecaca} .alert.wait{background:var(--soft);color:var(--text);border:1px solid var(--line)}
+  .privacy{font-size:12.5px;color:var(--muted);margin:12px 0 0;text-align:center}
+  .linkbtn{background:none;border:0;padding:0;color:var(--blue);font:inherit;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .success{text-align:center;padding:8px 0}
+  .success .ok{width:68px;height:68px;border-radius:50%;margin:4px auto 16px;background:#e9f9ef;color:#16a34a;display:grid;place-items:center}
+  .success .ok .ico{width:34px;height:34px;stroke-width:2.4}
+  .success p{color:var(--muted);margin:8px auto 20px;max-width:400px}
+  .next{list-style:none;padding:18px 0 0;margin:22px 0 0;border-top:1px solid var(--line);display:grid;gap:14px;text-align:left}
+  .next li{display:grid;grid-template-columns:28px 1fr;gap:12px;font-size:14.5px;color:var(--muted)} .next b{color:var(--ink);font-weight:600}
+  .next .k{width:28px;height:28px;border-radius:8px;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center;font:700 12.5px Inter,sans-serif;color:var(--ink)}
+
+  @media (max-width:980px){
+    .hero .wrap{grid-template-columns:1fr;padding-top:48px} .stage{height:480px;max-width:560px;margin:0 auto;width:100%}
+    .features,.steps{grid-template-columns:1fr 1fr} .split,.dlcard{grid-template-columns:1fr} .dlcard .side{border-left:0;border-top:1px solid var(--line)}
+    footer .cols{grid-template-columns:1fr 1fr}
+    .dialog{grid-template-columns:1fr} .dialog .aside{display:none}
+  }
+  @media (max-width:760px){
+    .nav nav,.nav .right{display:none} .menu-btn{display:inline-flex}
+    section{padding:72px 0} .features,.steps,.grid2,.reqs{grid-template-columns:1fr}
+    .strip .wrap{grid-template-columns:1fr 1fr} .stat:nth-child(3){border-left:0} .stat:nth-child(n+3){border-top:1px solid var(--line)}
+    .panel,.dlcard .main,.dlcard .side{padding:28px} .band{padding:34px}
+    .phone{width:190px}.phone.p2{width:206px}.float{display:none} .stage{height:420px}
+    .dialog .body{padding:26px 22px}
+  }
+  @media (max-width:480px){.phone.p1,.phone.p3{display:none}}
 </style>
 </head>
 <body>
-<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
 
-<nav><div class="bar glass">
-  <a class="brand" href="#"><span class="mk"><img src="assets/logo-mark.png" alt=""></span>Campusly</a>
-  <div class="links"><a href="#features">Features</a><a href="#how">How it works</a><a href="#download">Download</a><a href="#register">Register</a><a href="#faq">FAQ</a></div>
-  <a class="btn btn-primary" href="#download" data-download>Download</a>
-</div></nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></symbol>
+  <symbol id="i-windows" viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.5v7H3z"/><path d="M13 4.2 21 3v8.5h-8z"/><path d="M3 12.5h7.5v7L3 18.5z"/><path d="M13 12.5h8V21l-8-1.2z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.7 7.4L3 21l1.6-5A8.5 8.5 0 1 1 21 12z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M18.5 14a6.5 6.5 0 0 1 3 6"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18"/><path d="M16 15h2"/><path d="M6 6V5a2 2 0 0 1 2-2h9"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 9.5 4.3 4.3 0 0 1 18 18z"/><path d="m9 13 2 2 4-4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14 -1.5 7 5-3 5 3-1.5-7"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+  <symbol id="i-disk" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 20 0"/><path d="M5 12a10 10 0 0 1 14 0"/><path d="M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3.8v16.4a1 1 0 0 0 1.5.9l13.2-8.2a1 1 0 0 0 0-1.8L7.5 2.9A1 1 0 0 0 6 3.8z"/></symbol>
+</svg>
 
-<header class="wrap hero">
-  <div>
-    <span class="eyebrow">✦ Built for schools in Pakistan</span>
-    <h1>Run your school, <em>even without internet</em>.</h1>
-    <p class="lead">Campusly keeps students, fees, attendance, results and certificates on your school computer, syncs everything online, and gives teachers and families a mobile app.</p>
-    <div class="cta">
-      <a class="btn btn-primary" id="hero-dl" href="#download" data-download>⬇ Download for Windows</a>
-      <a class="btn btn-ghost" href="#register">Register your school</a>
+<header class="top" id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#"><span class="mk"><img src="assets/logo-mark.png" alt=""></span>Campusly</a>
+    <nav aria-label="Main"><a href="#features">Features</a><a href="#how">How it works</a><a href="#download">Download</a><a href="#faq">FAQ</a></nav>
+    <div class="right">
+      <a class="btn btn-outline" id="nav-wa" href="#">Talk to us</a>
+      <a class="btn btn-primary" href="#download" data-download><svg class="ico"><use href="#i-download"/></svg>Download</a>
     </div>
-    <p class="meta" id="hero-meta">Free updates, installed automatically.</p>
+    <button class="menu-btn" id="menu-btn" aria-label="Menu"><svg class="ico"><use href="#i-menu"/></svg></button>
   </div>
-  <div class="phones" aria-hidden="true">
-    <div class="phone p1"><img src="assets/phone-feed.jpg" alt=""></div>
-    <div class="phone p2"><img src="assets/phone-home.jpg" alt=""></div>
-    <div class="phone p3"><img src="assets/phone-academics.jpg" alt=""></div>
-  </div>
+  <div class="mobile-nav" id="mobile-nav"><a href="#features">Features</a><a href="#how">How it works</a><a href="#download" data-download>Download</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
 </header>
 
-<section id="features"><div class="wrap">
-  <h2>Everything the office needs</h2>
-  <p class="sub">One program for the whole school, and one app for everyone around it.</p>
-  <div class="grid">
-    <div class="card glass"><div class="ic" style="background:#e0eaff">🎓</div><h3>Students and admissions</h3><p>Admission forms, profiles, promotions, bulk import and certificates with your school's logo.</p></div>
-    <div class="card glass"><div class="ic" style="background:#dcfce7">💰</div><h3>Fees and receipts</h3><p>Monthly vouchers, payments, thermal and A4 receipts, defaulter lists and online payment with JazzCash.</p></div>
-    <div class="card glass"><div class="ic" style="background:#fef3c7">📅</div><h3>Attendance</h3><p>Teachers mark attendance on the phone, even offline. Parents see it the same day.</p></div>
-    <div class="card glass"><div class="ic" style="background:#ede9fe">📝</div><h3>Exams and results</h3><p>Marks entry, result cards, grades and pass rules your school decides.</p></div>
-    <div class="card glass"><div class="ic" style="background:#cffafe">📶</div><h3>Works offline</h3><p>The Windows program keeps the whole school on the computer and syncs whenever there is internet.</p></div>
-    <div class="card glass"><div class="ic" style="background:#fee2e2">📱</div><h3>Mobile app</h3><p>Homework, notices, timetable, results, fees, a safe school feed and messages for students, parents and teachers.</p></div>
-  </div>
-</div></section>
-
-<section id="how"><div class="wrap">
-  <h2>Up and running in an afternoon</h2>
-  <p class="sub">No server to buy, nothing to configure on your side.</p>
-  <div class="steps">
-    <div class="step glass"><h3>1. Register your school</h3><p style="color:var(--muted);margin:0">Fill in the form below or in the Windows program. Once we approve it you get an <b>access key</b> and your admin login.</p></div>
-    <div class="step glass"><h3>2. Install Campusly</h3><p style="color:var(--muted);margin:0">Download the Windows program below and paste the access key. That's all.</p></div>
-    <div class="step glass"><h3>3. Invite your families</h3><p style="color:var(--muted);margin:0">Share your school code. Students, parents and teachers join from the app; you approve them.</p></div>
-  </div>
-</div></section>
-
-<section id="download"><div class="wrap">
-  <h2>Download Campusly</h2>
-  <p class="sub">One program for the school office. Tell us about your school, download, and you are ready to go.</p>
-  <div class="dlwin glass">
+<main>
+<section class="hero" style="padding:0">
+  <div class="wrap">
     <div>
-      <span class="pill" id="win-version">Windows 10 and 11</span>
-      <h3>Campusly Desktop for Windows</h3>
-      <p style="margin:0;color:var(--muted)" id="win-detail">For the school office. Works without internet and syncs online by itself.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px">
-        <a class="btn btn-primary big" id="win-dl" href="#download" data-download>⬇ Download for Windows</a>
-        <a id="win-all" href="#" style="font-size:14px;color:var(--muted)">All versions and what's new</a>
+      <span class="tag"><b>NEW</b> School emails for students, parents and teachers</span>
+      <h1>The school office, <span>online and offline.</span></h1>
+      <p class="lead">Admissions, fees, attendance, exams and certificates on your school computer. Everything syncs online, and families and teachers get a mobile app.</p>
+      <div class="cta">
+        <a class="btn btn-primary btn-lg" href="#download" data-download><svg class="ico"><use href="#i-windows"/></svg>Download for Windows</a>
+        <a class="btn btn-outline btn-lg" id="hero-wa" href="#"><svg class="ico"><use href="#i-chat"/></svg>Talk to us on WhatsApp</a>
       </div>
-      <ul class="req">
-        <li>Windows 10 or 11 (64-bit)</li>
-        <li>4 GB memory, 1 GB free disk space</li>
-        <li>Internet only to set up and to sync; works offline every day</li>
-        <li>Free updates that install themselves</li>
-      </ul>
-    </div>
-    <div>
-      <div style="font-weight:800;margin-bottom:12px">Getting started</div>
-      <ol class="howto">
-        <li><span><b>Tell us about your school.</b> A short form when you click Download.</span></li>
-        <li><span><b>Install</b> the file you downloaded (Campusly-Desktop-Setup.exe).</span></li>
-        <li><span><b>We send your access key</b> on WhatsApp once your school is approved. Paste it into the program.</span></li>
-        <li><span><b>Add your students</b> and invite families to the mobile app with your school code.</span></li>
-      </ol>
-    </div>
-  </div>
-  <div class="android glass">
-    <div><span class="pill">Android</span><h3 style="margin:8px 0 4px">Campusly app for students, parents and teachers</h3><p style="margin:0;color:var(--muted)">Each person signs up with the school email the office gives them.</p></div>
-    <div><a class="btn btn-ghost" id="play-dl" href="#">▶ Get it on Google Play</a><p style="font-size:13px;margin:6px 0 0;color:var(--muted)" id="play-soon"></p></div>
-  </div>
-</div></section>
-
-<section id="faq"><div class="wrap">
-  <h2>Questions</h2>
-  <details class="glass"><summary>Does it work without internet?</summary><p>Yes. The desktop program keeps your whole school on the computer. When the internet is back it sends changes online by itself, and the mobile app and other computers get them.</p></details>
-  <details class="glass"><summary>How do updates work?</summary><p>Campusly checks for new versions in the background, downloads them, and installs them the next time you close the program. You never lose data.</p></details>
-  <details class="glass"><summary>Can we use more than one computer?</summary><p>Yes. Install Campusly on each computer and use the same access key. They stay in step through the online school.</p></details>
-  <details class="glass"><summary>Is our data safe?</summary><p>Each school has its own database. Families and teachers see only what belongs to them, and posts in the school feed can be checked by teachers before others see them.</p></details>
-</div></section>
-
-<section id="register"><div class="wrap">
-  <h2>Register your school</h2>
-  <p class="sub">Send your details and we'll contact you on WhatsApp. Once approved you get your access key and admin login here and on WhatsApp.</p>
-  <div class="reg">
-    <div class="perks glass">
-      <h3 style="margin-top:0">What happens next</h3>
-      <ol style="padding-left:20px;margin:0">
-        <li><b>We check your request</b> and message you on the WhatsApp number you give.</li>
-        <li><b>We approve it.</b> Your school's own online database is made with classes and subjects ready.</li>
-        <li><b>You get an access key</b> and your admin login. Paste the key into Campusly for Windows on every office computer.</li>
-      </ol>
-      <p style="color:var(--muted);font-size:14px;margin:16px 0 0">Prefer to register inside the program? Install Campusly for Windows and choose <b>Register your school</b>: it sets itself up on its own once approved.</p>
-    </div>
-    <form class="form glass" id="reg-form" novalidate>
-      <div id="reg-msg"></div>
-      <div id="reg-fields">
-        <div class="field"><label for="r-school">School name</label><input id="r-school" required maxlength="120" placeholder="e.g. Iqra Model School"></div>
-        <div class="row2">
-          <div class="field"><label for="r-city">City</label><input id="r-city" required maxlength="60"></div>
-          <div class="field"><label for="r-students">Students (about)</label><input id="r-students" type="number" min="1" max="20000"></div>
-        </div>
-        <div class="field"><label for="r-address">Address</label><input id="r-address" maxlength="200"></div>
-        <div class="field"><label for="r-name">Your full name</label><input id="r-name" required maxlength="80"></div>
-        <div class="row2">
-          <div class="field" id="f-wa"><label for="r-wa">WhatsApp number</label><input id="r-wa" required inputmode="tel" placeholder="0300 1234567"><span class="hint">A Pakistani mobile number. We contact you here.</span></div>
-          <div class="field"><label for="r-phone">Other phone (optional)</label><input id="r-phone" inputmode="tel"></div>
-        </div>
-        <div class="field"><label for="r-email">Email (optional)</label><input id="r-email" type="email" maxlength="120"></div>
-        <div class="field"><label for="r-msg">Anything we should know? (optional)</label><textarea id="r-msg" rows="2" maxlength="500"></textarea></div>
-        <div class="hp" aria-hidden="true"><label>Website <input id="r-website" tabindex="-1" autocomplete="off"></label></div>
-        <button class="btn btn-primary" id="reg-send" type="submit">Send request</button>
+      <div class="checks">
+        <span><svg class="ico"><use href="#i-check"/></svg>Works without internet</span>
+        <span><svg class="ico"><use href="#i-check"/></svg>Free automatic updates</span>
+        <span><svg class="ico"><use href="#i-check"/></svg>Each school's own database</span>
       </div>
-    </form>
-  </div>
-</div></section>
-
-<section id="contact"><div class="wrap">
-  <div class="glass" style="padding:34px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between">
-    <div><h2 style="margin:0 0 6px">Bring Campusly to your school</h2><p class="sub" style="margin:0">Talk to us and we'll set your school up.</p></div>
-    <div style="display:flex;gap:12px;flex-wrap:wrap">
-      <a class="btn btn-primary" id="whatsapp" href="#">💬 WhatsApp <span id="wa-number" style="font-weight:600;opacity:.85"></span></a>
-      <a class="btn btn-ghost" id="email" href="#">✉ Email</a>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="phone p1"><img src="assets/phone-feed.jpg" alt=""></div>
+      <div class="phone p2"><img src="assets/phone-home.jpg" alt=""></div>
+      <div class="phone p3"><img src="assets/phone-academics.jpg" alt=""></div>
+      <div class="float f1"><span class="dot" style="background:#e9f9ef;color:#16a34a"><svg class="ico"><use href="#i-calendar"/></svg></span><div>Attendance marked<small>Class 7-A · 32 of 34 present</small></div></div>
+      <div class="float f2"><span class="dot" style="background:#eef3ff;color:var(--blue)"><svg class="ico"><use href="#i-wallet"/></svg></span><div>Fee received<small>Receipt sent to parent</small></div></div>
     </div>
   </div>
-</div></section>
+</section>
 
+<div class="strip"><div class="wrap">
+  <div class="stat"><b>Offline first</b><span>The school keeps working without internet</span></div>
+  <div class="stat"><b>One app</b><span>For students, parents and teachers</span></div>
+  <div class="stat"><b>Your data</b><span>A separate database for every school</span></div>
+  <div class="stat"><b>Free updates</b><span>Installed in the background</span></div>
+</div></div>
+
+<section id="features">
+  <div class="wrap">
+    <div class="head center">
+      <div class="eyebrow">Features</div>
+      <h2>Everything your school office needs</h2>
+      <p>One program for the whole administration, and one app for everyone around the school.</p>
+    </div>
+    <div class="features">
+      <div class="feature"><div class="fi" style="background:#eef3ff;color:var(--blue)"><svg class="ico"><use href="#i-users"/></svg></div><h3>Students and admissions</h3><p>Admission forms, student profiles, families, promotions and bulk import from Excel.</p></div>
+      <div class="feature"><div class="fi" style="background:#e9f9ef;color:#16a34a"><svg class="ico"><use href="#i-wallet"/></svg></div><h3>Fees and receipts</h3><p>Monthly vouchers, payments, receipts on A4 or thermal printers, dues and defaulter lists.</p></div>
+      <div class="feature"><div class="fi" style="background:#fff6e5;color:#c27a00"><svg class="ico"><use href="#i-calendar"/></svg></div><h3>Attendance</h3><p>Teachers mark attendance on their phone, even offline. Parents see it the same day.</p></div>
+      <div class="feature"><div class="fi" style="background:#f3edff;color:#6d4cd6"><svg class="ico"><use href="#i-chart"/></svg></div><h3>Exams and results</h3><p>Date sheets, marks entry from the phone, positions, result cards and your own pass rules.</p></div>
+      <div class="feature"><div class="fi" style="background:#e6f7fb;color:#0e7490"><svg class="ico"><use href="#i-award"/></svg></div><h3>Certificates and letters</h3><p>Character, leaving and experience certificates printed with your school's name and logo.</p></div>
+      <div class="feature"><div class="fi" style="background:#fdecec;color:#c2410c"><svg class="ico"><use href="#i-phone"/></svg></div><h3>Mobile app</h3><p>Homework, notices, timetable, results, fees, messages and a safe school feed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap">
+    <div class="split">
+      <div class="panel dark">
+        <span class="pill"><svg class="ico" style="width:16px;height:16px"><use href="#i-windows"/></svg>For the school office</span>
+        <h3>Campusly Desktop for Windows</h3>
+        <p style="margin:0">The whole school on your office computer, fast and private, with or without internet.</p>
+        <ul class="list">
+          <li><svg class="ico"><use href="#i-check"/></svg>Works all day offline; syncs by itself when internet returns</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Several office computers stay in step</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Fee vouchers and reminders run on schedule</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Approve who uses the mobile app, and remove access in one click</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <span class="pill"><svg class="ico" style="width:16px;height:16px"><use href="#i-phone"/></svg>For families and teachers</span>
+        <h3>Campusly app</h3>
+        <p style="margin:0;color:var(--muted)">Everyone signs up with the school email the office gives them, and the school allows access.</p>
+        <ul class="list">
+          <li><svg class="ico"><use href="#i-check"/></svg>Parents: attendance, results, fees and messages with teachers</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Students: homework, timetable, quizzes and study material</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Teachers: attendance, marks, notices and class feed</li>
+          <li><svg class="ico"><use href="#i-check"/></svg>Access ends by itself when a student leaves the school</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="head center">
+      <div class="eyebrow">How it works</div>
+      <h2>Up and running in an afternoon</h2>
+      <p>No server to buy and nothing to configure. We set up your school for you.</p>
+    </div>
+    <div class="steps">
+      <div class="stepc"><div class="n">1</div><h3>Download</h3><p>Tell us about your school and download Campusly for Windows.</p></div>
+      <div class="stepc"><div class="n">2</div><h3>We set you up</h3><p>We review your details and contact you on WhatsApp with your access key.</p></div>
+      <div class="stepc"><div class="n">3</div><h3>Add your school</h3><p>Enter the key, then add classes and students, or import them from Excel.</p></div>
+      <div class="stepc"><div class="n">4</div><h3>Invite families</h3><p>Give students, parents and teachers their school email for the app.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="download" class="soft">
+  <div class="wrap">
+    <div class="head center">
+      <div class="eyebrow">Download</div>
+      <h2>Get Campusly for your school</h2>
+      <p>Tell us a little about your school, then the download starts.</p>
+    </div>
+    <div class="dlcard">
+      <div class="main">
+        <span class="os"><svg class="ico" style="width:18px;height:18px"><use href="#i-windows"/></svg><span id="win-version">Windows 10 and 11</span></span>
+        <h3>Campusly Desktop</h3>
+        <p class="meta" id="win-detail">For the school office. Works without internet and syncs online by itself.</p>
+        <div class="dlrow">
+          <a class="btn btn-primary btn-lg" id="win-dl" href="#download" data-download><svg class="ico"><use href="#i-download"/></svg>Download for Windows</a>
+          <a class="small" id="win-all" href="#">Release notes</a>
+        </div>
+        <div class="reqs">
+          <div><svg class="ico"><use href="#i-windows"/></svg>Windows 10 or 11, 64-bit</div>
+          <div><svg class="ico"><use href="#i-cpu"/></svg>4 GB memory or more</div>
+          <div><svg class="ico"><use href="#i-disk"/></svg>1 GB free disk space</div>
+          <div><svg class="ico"><use href="#i-wifi"/></svg>Internet to set up and sync</div>
+        </div>
+      </div>
+      <div class="side">
+        <h4>After you download</h4>
+        <ol class="timeline">
+          <li><span class="k">1</span><span><b>Install the program</b>Open Campusly-Desktop-Setup.exe and follow the steps.</span></li>
+          <li><span class="k">2</span><span><b>We contact you</b>Our team reviews your school and sends your access key on WhatsApp.</span></li>
+          <li><span class="k">3</span><span><b>Start using Campusly</b>Enter the key and add your classes and students.</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="android">
+      <div class="t"><span class="ai"><svg class="ico"><use href="#i-phone"/></svg></span><div><h4>Campusly app for Android</h4><p>For students, parents and teachers of schools using Campusly.</p></div></div>
+      <div style="text-align:right"><a class="btn btn-outline" id="play-dl" href="#"><svg class="ico" style="width:18px;height:18px"><use href="#i-play"/></svg>Google Play</a><div id="play-soon" style="font-size:13px;margin-top:6px"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="head center"><div class="eyebrow">FAQ</div><h2>Questions schools ask</h2></div>
+    <div class="faq">
+      <details><summary>Does it really work without internet?<svg class="ico"><use href="#i-plus"/></svg></summary><p>Yes. Campusly Desktop keeps the whole school on the office computer. When the internet is back, changes are sent online by themselves, and the mobile app and other office computers receive them.</p></details>
+      <details><summary>How do we get the access key?<svg class="ico"><use href="#i-plus"/></svg></summary><p>After you download, our team reviews your school's details and contacts you on the WhatsApp number you gave, usually within one working day. The key is sent to you directly; it is never shown on this website.</p></details>
+      <details><summary>Can we use more than one computer?<svg class="ico"><use href="#i-plus"/></svg></summary><p>Yes. Install Campusly on each office computer and use the same access key. They stay in step through your school's online database.</p></details>
+      <details><summary>How do updates work?<svg class="ico"><use href="#i-plus"/></svg></summary><p>Campusly checks for new versions in the background, downloads them and installs them the next time you close the program. Your data stays as it is.</p></details>
+      <details><summary>Who can see our school's data?<svg class="ico"><use href="#i-plus"/></svg></summary><p>Each school has its own database. Families see only their own children, teachers see their own classes, and the school decides who may use the app.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:0">
+  <div class="wrap">
+    <div class="band">
+      <div style="position:relative;z-index:1;flex:1 1 380px"><h2>Bring Campusly to your school</h2><p>Have a question before you start? Talk to us and we will help you set up.</p></div>
+      <div class="acts">
+        <a class="btn btn-light btn-lg" id="band-wa" href="#"><svg class="ico"><use href="#i-chat"/></svg>WhatsApp <span id="wa-number" style="font-weight:500;opacity:.85"></span></a>
+        <a class="btn btn-primary btn-lg" href="#download" data-download style="background:#fff;color:var(--navy)"><svg class="ico"><use href="#i-download"/></svg>Download</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><a class="brand" href="#"><span class="mk"><img src="assets/logo-mark.png" alt=""></span>Campusly</a><p style="margin:14px 0 0;max-width:300px">School management software for Pakistani schools, with a mobile app for families and teachers.</p></div>
+      <div><h5>Product</h5><a href="#features">Features</a><a href="#how">How it works</a><a href="#download">Download</a></div>
+      <div><h5>Support</h5><a href="#faq">FAQ</a><a id="foot-wa" href="#">WhatsApp</a><a id="email" href="#">Email</a></div>
+      <div><h5>Legal</h5><a id="privacy" href="#">Privacy policy</a><a id="delete" href="#">Delete an app account</a></div>
+    </div>
+    <div class="bottom"><span>© <span id="year"></span> Campusly. All rights reserved.</span><span id="foot-ver"></span></div>
+  </div>
+</footer>
+
+<!-- Download window: the school's details first, then the download -->
 <div class="modal" id="dl-modal" role="dialog" aria-modal="true" aria-labelledby="dl-title">
-  <div class="sheet">
-    <button class="x" type="button" id="dl-close" aria-label="Close">✕</button>
-    <div class="stepper"><span id="st-1" class="on">1. Your school</span><span id="st-2">2. Download</span></div>
-    <div id="dl-step1">
-      <h3 id="dl-title">Tell us about your school</h3>
-      <p class="sub2">So we can set your school up and send your access key. It takes a minute.</p>
-      <form id="dl-form" novalidate>
-        <div id="dl-msg"></div>
-        <div class="field"><label for="d-school">School name</label><input id="d-school" required maxlength="120" placeholder="e.g. Iqra Model School" autocomplete="organization"></div>
-        <div class="row2">
-          <div class="field"><label for="d-city">City</label><input id="d-city" required maxlength="60" autocomplete="address-level2"></div>
-          <div class="field"><label for="d-students">Students (about)</label><input id="d-students" type="number" min="1" max="20000" inputmode="numeric"></div>
-        </div>
-        <div class="field"><label for="d-name">Your full name</label><input id="d-name" required maxlength="80" autocomplete="name"></div>
-        <div class="row2">
-          <div class="field" id="f-dwa"><label for="d-wa">WhatsApp number</label><input id="d-wa" required inputmode="tel" placeholder="0300 1234567" autocomplete="tel"><span class="hint">We send your access key here.</span></div>
-          <div class="field"><label for="d-email">Email (optional)</label><input id="d-email" type="email" maxlength="120" autocomplete="email"></div>
-        </div>
-        <div class="hp" aria-hidden="true"><label>Website <input id="d-website" tabindex="-1" autocomplete="off"></label></div>
-        <button class="btn btn-primary" id="dl-send" type="submit" style="width:100%;justify-content:center">Continue to download</button>
-      </form>
+  <div class="dialog">
+    <div class="aside">
+      <a class="brand" style="color:#fff"><span class="mk" style="background:rgba(255,255,255,.12)"><img src="assets/logo-mark.png" alt=""></span>Campusly</a>
+      <h3>Set up Campusly for your school</h3>
+      <ul class="list">
+        <li><svg class="ico"><use href="#i-check"/></svg>Free download, free updates</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>We set up your school's own database</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Your access key comes on WhatsApp</li>
+        <li><svg class="ico"><use href="#i-check"/></svg>Help in Urdu and English</li>
+      </ul>
+      <div class="ver" id="dl-ver">Campusly Desktop for Windows 10 and 11</div>
     </div>
-    <div id="dl-step2" style="display:none">
-      <div class="done-box">
-        <div class="tick">✓</div>
-        <h3>Your download is starting</h3>
-        <p class="sub2" id="dl-who"></p>
-        <a class="btn btn-primary" id="dl-again" href="#">⬇ Download again</a>
-        <p style="font-size:13px;color:var(--muted);margin:10px 0 0" id="dl-size"></p>
+    <div class="body">
+      <button class="close" type="button" id="dl-close" aria-label="Close"><svg class="ico" style="width:18px;height:18px"><use href="#i-x"/></svg></button>
+      <div class="progress"><span class="s on" id="st-1"><i>1</i>Your school</span><span class="bar"></span><span class="s" id="st-2"><i>2</i>Download</span></div>
+
+      <div id="dl-step1">
+        <h3 id="dl-title">Tell us about your school</h3>
+        <p class="intro">We use these details to set up your school and contact you. It takes a minute.</p>
+        <form id="dl-form" novalidate>
+          <div id="dl-msg"></div>
+          <div class="field"><label for="d-school">School name</label><input id="d-school" maxlength="120" placeholder="e.g. Iqra Model School" autocomplete="organization"></div>
+          <div class="grid2">
+            <div class="field"><label for="d-city">City</label><input id="d-city" maxlength="60" placeholder="e.g. Rawalpindi" autocomplete="address-level2"></div>
+            <div class="field"><label for="d-students">Number of students <em>(about)</em></label><input id="d-students" type="number" min="1" max="20000" inputmode="numeric" placeholder="e.g. 350"></div>
+          </div>
+          <div class="field"><label for="d-name">Your name</label><input id="d-name" maxlength="80" placeholder="Principal, owner or office manager" autocomplete="name"></div>
+          <div class="grid2">
+            <div class="field" id="f-dwa"><label for="d-wa">WhatsApp number</label><input id="d-wa" inputmode="tel" placeholder="0300 1234567" autocomplete="tel"><span class="hint">We contact you here.</span></div>
+            <div class="field"><label for="d-email">Email <em>(optional)</em></label><input id="d-email" type="email" maxlength="120" placeholder="you@school.com" autocomplete="email"></div>
+          </div>
+          <div class="hp" aria-hidden="true"><label>Website <input id="d-website" tabindex="-1" autocomplete="off"></label></div>
+          <button class="btn btn-primary btn-lg" id="dl-send" type="submit" style="width:100%"><svg class="ico"><use href="#i-download"/></svg>Continue to download</button>
+          <p class="privacy">We use your details only to set up your school and contact you.</p>
+        </form>
       </div>
-      <ol class="howto" style="margin-top:18px">
-        <li><span><b>Open the downloaded file</b> and follow the setup. Windows may ask "Do you want to allow this app?": choose <b>Yes</b>.</span></li>
-        <li><span><b>Wait for your access key</b> on WhatsApp. We check every request.</span></li>
-        <li><span><b>Paste the key</b> into Campusly when it opens. That's all.</span></li>
-      </ol>
+
+      <div id="dl-step2" style="display:none">
+        <div class="success">
+          <div class="ok"><svg class="ico"><use href="#i-check"/></svg></div>
+          <h3>Your download has started</h3>
+          <p id="dl-who">Thank you. Our team will contact you on WhatsApp to set up your school.</p>
+          <a class="btn btn-outline" id="dl-again" href="#"><svg class="ico"><use href="#i-refresh"/></svg>Download again</a>
+          <div style="font-size:13px;color:var(--muted);margin-top:10px" id="dl-size"></div>
+        </div>
+        <ol class="next">
+          <li><span class="k">1</span><span><b>Install Campusly.</b> Open the downloaded file. If Windows asks whether to allow the app, choose Yes.</span></li>
+          <li><span class="k">2</span><span><b>Wait for our message.</b> We review your school and send your access key on WhatsApp.</span></li>
+          <li><span class="k">3</span><span><b>Enter the key</b> when Campusly opens, and you are ready to start.</span></li>
+        </ol>
+      </div>
     </div>
   </div>
 </div>
 <iframe id="dl-frame" title="download" style="display:none"></iframe>
 
-<footer><div class="wrap row">
-  <span>© <span id="year"></span> Campusly</span>
-  <span><a id="privacy" href="#">Privacy policy</a> · <a id="delete" href="#">Delete an app account</a></span>
-</div></footer>
-
 <script>
 /* ===== CONFIG: change these ===== */
 const CONFIG = {
-  github: { owner: "Waseem-Hassan-Code", repo: "campusly-releases" }, // public repo with the desktop releases
-  apiUrl: "https://campusly-api.velmora.win",                                         // your Campusly API (privacy + delete pages)
-  playStore: "",                                                          // Play Store link once the app is published
-  whatsapp: "923089200174",                                               // number in international form, no +
-  email: "hello@example.com",
+  github: { owner: "Waseem-Hassan-Code", repo: "campusly-releases" }, // public repository with the desktop releases
+  apiUrl: "https://campusly-api.velmora.win",                         // the Campusly server (school details, privacy pages)
+  playStore: "",                                                      // Google Play link once the app is published
+  whatsapp: "923089200174",                                           // international form, no +
+  email: "",                                                          // support email (hidden when empty)
 };
 /* ================================= */
 
 const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 $("year").textContent = new Date().getFullYear();
-const releases = `https://github.com/${CONFIG.github.owner}/${CONFIG.github.repo}/releases`;
-// The newest installer, straight from GitHub (it always has this name), so the button
-// downloads even when GitHub's lookup below is refused (60 lookups an hour per connection)
-let installer = `${releases}/latest/download/Campusly-Desktop-Setup.exe`;
-let installerSize = "";
-$("win-all").href = releases;
+
+// Header shadow, mobile menu
+addEventListener("scroll", () => $("top").classList.toggle("scrolled", scrollY > 8), { passive: true });
+$("menu-btn").onclick = () => $("mobile-nav").classList.toggle("open");
+$("mobile-nav").addEventListener("click", (e) => { if (e.target.tagName === "A") $("mobile-nav").classList.remove("open"); });
+
+// Links
+const wa = `https://wa.me/${CONFIG.whatsapp}`;
+for (const id of ["nav-wa", "hero-wa", "band-wa", "foot-wa"]) $(id).href = wa;
+$("wa-number").textContent = "+" + CONFIG.whatsapp.replace(/^(\d{2})(\d{3})(\d{7})$/, "$1 $2 $3");
+if (CONFIG.email) $("email").href = `mailto:${CONFIG.email}`; else $("email").remove();
 $("privacy").href = `${CONFIG.apiUrl}/api/v1/legal/privacy`;
 $("delete").href = `${CONFIG.apiUrl}/api/v1/legal/delete-account`;
-$("whatsapp").href = `https://wa.me/${CONFIG.whatsapp}`;
-$("wa-number").textContent = "+" + CONFIG.whatsapp.replace(/^(\d{2})(\d{3})(\d{7})$/, "$1 $2 $3");
-$("email").href = `mailto:${CONFIG.email}`;
-if (CONFIG.playStore) $("play-dl").href = CONFIG.playStore;
-else { $("play-dl").removeAttribute("href"); $("play-dl").style.opacity = .55; $("play-soon").textContent = "Coming soon to Google Play."; }
+if (CONFIG.playStore) { $("play-dl").href = CONFIG.playStore; $("play-dl").target = "_blank"; }
+else { $("play-dl").removeAttribute("href"); $("play-dl").style.opacity = .55; $("play-dl").style.pointerEvents = "none"; $("play-soon").textContent = "Coming soon"; }
 
-// ===== Register your school (sent to the Campusly API, approved in the super admin portal) =====
-const SAVED = "campusly.signup";
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-/** 0300 1234567, +92 300 1234567 ... : a Pakistani mobile number (Jazz, Zong, Ufone, Telenor, SCOM) */
+// The newest installer: always this name on the newest release. GitHub's lookup (60 an
+// hour per connection, often refused) only adds the version and size when it answers.
+const releases = `https://github.com/${CONFIG.github.owner}/${CONFIG.github.repo}/releases`;
+let installer = `${releases}/latest/download/Campusly-Desktop-Setup.exe`;
+let installerInfo = "";
+$("win-all").href = `${releases}/latest`;
+$("win-all").target = "_blank";
+fetch(`https://api.github.com/repos/${CONFIG.github.owner}/${CONFIG.github.repo}/releases/latest`)
+  .then((r) => (r.ok ? r.json() : Promise.reject()))
+  .then((rel) => {
+    const exe = (rel.assets || []).find((a) => /\.exe$/i.test(a.name) && !/blockmap/i.test(a.name));
+    if (!exe) return;
+    const v = (rel.tag_name || "").replace(/^v/, "");
+    const mb = Math.round(exe.size / 1048576);
+    const when = new Date(rel.published_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+    installer = exe.browser_download_url;
+    installerInfo = `Version ${v} · ${mb} MB`;
+    $("win-version").textContent = `Version ${v} · Windows 10 and 11`;
+    $("win-detail").textContent = `For the school office. Works without internet and syncs online by itself. ${mb} MB, released ${when}.`;
+    $("dl-ver").textContent = `Campusly Desktop ${v} · ${mb} MB`;
+    $("foot-ver").textContent = `Campusly Desktop ${v}`;
+  })
+  .catch(() => {});
+
+/** 0300 1234567, +92 300 1234567 ...: a Pakistani mobile number */
 function pkMobile(v) {
   let d = String(v || "").replace(/[\s\-().]/g, "");
   if (d.startsWith("+")) d = d.slice(1);
@@ -322,150 +534,84 @@ function pkMobile(v) {
   if (d.startsWith("92")) d = d.slice(2); else if (d.startsWith("0")) d = d.slice(1);
   return /^3(?:[0-4]\d|55)\d{7}$/.test(d) ? "+92" + d : null;
 }
-const regMsg = (cls, html) => ($("reg-msg").innerHTML = html ? `<div class="note ${cls}">${html}</div>` : "");
-const api = (path, init) => fetch(`${CONFIG.apiUrl}/api/v1/school-signups${path}`, { ...init, headers: { "Content-Type": "application/json" } })
-  .then(async (r) => { const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error([].concat(d.message || "Something went wrong").join(", ")); return d; });
 
-function showSaved() {
-  let s = null; try { s = JSON.parse(localStorage.getItem(SAVED) || "null"); } catch (e) {}
-  if (!s) return;
-  $("reg-fields").style.display = "none";
-  regMsg("wait", "Checking your request...");
-  api(`/${s.id}?token=${encodeURIComponent(s.token)}`).then((st) => {
-    if (st.status === "PENDING") {
-      regMsg("wait", `<b>Request sent for ${esc(st.schoolName)}.</b> We'll contact you on WhatsApp soon. You can close this page; come back here to see the answer.<br><a href="#" id="reg-again">Change the details</a>`);
-    } else if (st.status === "REJECTED") {
-      regMsg("err", `We could not approve the request for <b>${esc(st.schoolName)}</b>.${st.rejectReason ? " " + esc(st.rejectReason) : ""}<br><a href="#" id="reg-again">Send a new request</a>`);
-    } else if (st.accessKey) {
-      $("reg-msg").innerHTML = `<div class="note ok"><b>${esc(st.schoolName)} is approved.</b> Write these down now, they are shown once.</div>
-        <div style="font-weight:700">Access key (paste it into Campusly for Windows)</div><div class="keybox">${esc(st.accessKey)}</div>
-        <div class="row2"><div><div style="font-weight:700">School code</div><div class="keybox">${esc(st.schoolCode)}</div></div>
-        <div><div style="font-weight:700">Admin username / password</div><div class="keybox">${esc(st.adminUsername)} / ${esc(st.adminPassword)}</div></div></div>
-        <a class="btn btn-primary" href="#download" data-download>⬇ Download Campusly for Windows</a>`;
-      api(`/${s.id}/claimed?token=${encodeURIComponent(s.token)}`, { method: "POST" }).catch(() => {});
-      localStorage.removeItem(SAVED);
-    } else {
-      regMsg("ok", `<b>${esc(st.schoolName)} is approved</b> (school code ${esc(st.schoolCode)}). The access key was already shown; ask us on WhatsApp if you need it again.`);
-      localStorage.removeItem(SAVED);
-    }
-    const again = $("reg-again");
-    if (again) again.onclick = (e) => { e.preventDefault(); localStorage.removeItem(SAVED); regMsg(); $("reg-fields").style.display = ""; };
-  }).catch(() => { regMsg("err", "Could not check the request right now. Try again in a moment."); });
-}
-
-$("r-wa").addEventListener("input", () => {
-  const v = $("r-wa").value; $("f-wa").classList.toggle("bad", !!v && !pkMobile(v));
-});
-$("reg-form").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const val = (id) => $(id).value.trim();
-  const wa = pkMobile(val("r-wa"));
-  if (!val("r-school") || !val("r-city") || !val("r-name")) return regMsg("err", "Enter the school name, city and your name.");
-  if (!wa) { $("f-wa").classList.add("bad"); return regMsg("err", "Enter a valid Pakistani mobile (WhatsApp) number, e.g. 0300 1234567."); }
-  $("reg-send").disabled = true; regMsg("wait", "Sending...");
-  api("", { method: "POST", body: JSON.stringify({
-    schoolName: val("r-school"), city: val("r-city"), address: val("r-address") || undefined, contactName: val("r-name"),
-    whatsapp: wa, phone: val("r-phone") || undefined, email: val("r-email") || undefined,
-    students: val("r-students") ? Number(val("r-students")) : undefined, message: val("r-msg") || undefined,
-    source: "WEBSITE", website: $("r-website").value,
-  }) })
-    .then((r) => {
-      localStorage.setItem(SAVED, JSON.stringify({ id: r.id, token: r.token }));
-      localStorage.setItem(ASKED, JSON.stringify({ school: val("r-school") }));
-      showSaved();
-    })
-    .catch((err) => regMsg("err", esc(err.message)))
-    .finally(() => { $("reg-send").disabled = false; });
-});
-showSaved();
-
-// ===== Download window: tell us about your school, then the download starts =====
-const ASKED = "campusly.downloadDetails";
+// ===== Download window =====
+// The details go to the Campusly server as a sign-up request. The team reviews it and
+// sends the access key on WhatsApp; nothing about the key is shown here.
+const KNOWN = "campusly.downloadDetails";
 const modal = $("dl-modal");
-const dlMsg = (cls, html) => ($("dl-msg").innerHTML = html ? `<div class="note ${cls}">${html}</div>` : "");
+let lastFocus = null;
+const say = (cls, html) => ($("dl-msg").innerHTML = html ? `<div class="alert ${cls}">${html}</div>` : "");
+
 function startDownload() {
-  // A hidden frame downloads without leaving the page (GitHub sends the file as an attachment)
-  $("dl-frame").src = installer;
+  $("dl-frame").src = installer;          // downloads without leaving the page
   $("dl-again").href = installer;
-  $("dl-size").textContent = installerSize;
+  $("dl-size").textContent = installerInfo;
 }
-function step(n, who) {
+function step(n, school) {
   $("dl-step1").style.display = n === 1 ? "" : "none";
   $("dl-step2").style.display = n === 2 ? "" : "none";
-  $("st-1").className = n === 1 ? "on" : "done";
-  $("st-2").className = n === 2 ? "on" : "";
+  $("st-1").className = "s " + (n === 1 ? "on" : "done");
+  $("st-1").querySelector("i").textContent = n === 1 ? "1" : "✓";
+  $("st-2").className = "s " + (n === 2 ? "on" : "");
   if (n === 2) {
-    $("dl-who").textContent = who ? `Thank you. We have the details for ${who} and will contact you on WhatsApp.` : "Thank you.";
+    $("dl-who").textContent = school
+      ? `Thank you. We have the details for ${school}. Our team will contact you on WhatsApp to set up your school.`
+      : "Thank you. Contact us on WhatsApp when you are ready to set up your school.";
     startDownload();
   }
 }
 function openDownload(e) {
   if (e) e.preventDefault();
+  lastFocus = document.activeElement;
   let known = null;
-  let registered = null;
-  try { known = JSON.parse(localStorage.getItem(ASKED) || "null"); registered = localStorage.getItem(SAVED); } catch (err) {}
+  try { known = JSON.parse(localStorage.getItem(KNOWN) || "null"); } catch (err) {}
   modal.classList.add("open");
   document.body.style.overflow = "hidden";
-  // Already told us (here or with the Register form on this computer): straight to the download
-  if ((known && known.school) || registered) step(2, known && known.school ? known.school : "your school");
-  else { step(1); dlMsg(); setTimeout(() => $("d-school").focus(), 50); }
+  if (known && known.school) step(2, known.school);
+  else { step(1); say(); setTimeout(() => $("d-school").focus(), 60); }
 }
 function closeDownload() {
   modal.classList.remove("open");
   document.body.style.overflow = "";
+  if (lastFocus) lastFocus.focus();
 }
-document.addEventListener("click", (e) => {
-  const t = e.target.closest("[data-download]");
-  if (t) openDownload(e);
-});
+document.addEventListener("click", (e) => { if (e.target.closest("[data-download]")) openDownload(e); });
 $("dl-close").onclick = closeDownload;
-modal.addEventListener("click", (e) => { if (e.target === modal) closeDownload(); });
+modal.addEventListener("mousedown", (e) => { if (e.target === modal) closeDownload(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && modal.classList.contains("open")) closeDownload(); });
 $("d-wa").addEventListener("input", () => { const v = $("d-wa").value; $("f-dwa").classList.toggle("bad", !!v && !pkMobile(v)); });
+
 $("dl-form").addEventListener("submit", (e) => {
   e.preventDefault();
   const val = (id) => $(id).value.trim();
-  const wa = pkMobile(val("d-wa"));
-  if (!val("d-school") || !val("d-city") || !val("d-name")) return dlMsg("err", "Enter the school name, city and your name.");
-  if (!wa) { $("f-dwa").classList.add("bad"); return dlMsg("err", "Enter a valid Pakistani mobile (WhatsApp) number, e.g. 0300 1234567."); }
-  $("dl-send").disabled = true; dlMsg("wait", "Sending...");
-  api("", { method: "POST", body: JSON.stringify({
-    schoolName: val("d-school"), city: val("d-city"), contactName: val("d-name"), whatsapp: wa,
-    email: val("d-email") || undefined, students: val("d-students") ? Number(val("d-students")) : undefined,
-    message: "Downloaded Campusly for Windows from the website", source: "WEBSITE", website: $("d-website").value,
-  }) })
-    .then((r) => {
-      localStorage.setItem(ASKED, JSON.stringify({ school: val("d-school") }));
-      // The Register section shows the request's answer too
-      localStorage.setItem(SAVED, JSON.stringify({ id: r.id, token: r.token }));
-      showSaved();
+  const phone = pkMobile(val("d-wa"));
+  if (!val("d-school") || !val("d-city") || !val("d-name")) return say("err", "Please enter the school name, city and your name.");
+  if (!phone) { $("f-dwa").classList.add("bad"); return say("err", "Please enter a valid Pakistani mobile number for WhatsApp, e.g. 0300 1234567."); }
+  $("dl-send").disabled = true;
+  say("wait", "Sending your details...");
+  fetch(`${CONFIG.apiUrl}/api/v1/school-signups`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      schoolName: val("d-school"), city: val("d-city"), contactName: val("d-name"), whatsapp: phone,
+      email: val("d-email") || undefined, students: val("d-students") ? Number(val("d-students")) : undefined,
+      message: "Downloaded Campusly Desktop from the website", source: "WEBSITE", website: $("d-website").value,
+    }),
+  })
+    .then(async (r) => { const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error([].concat(d.message || "Something went wrong").join(", ")); })
+    .then(() => {
+      try { localStorage.setItem(KNOWN, JSON.stringify({ school: val("d-school") })); } catch (err) {}
+      say();
       step(2, val("d-school"));
     })
     .catch((err) => {
-      // Never stop a download because our server is busy: they can still get the program
-      dlMsg("err", `${esc(err.message)}<br><button type="button" class="linkbtn" id="dl-anyway">Download anyway</button> and register later.`);
+      // Our server busy or offline: never block the download
+      say("err", `${esc(err.message === "Failed to fetch" ? "We could not send your details right now." : err.message)}<br><button type="button" class="linkbtn" id="dl-anyway">Download anyway</button> and message us on WhatsApp.`);
       $("dl-anyway").onclick = () => step(2, "");
     })
     .finally(() => { $("dl-send").disabled = false; });
 });
-
-// Newest installer straight from GitHub Releases
-fetch(`https://api.github.com/repos/${CONFIG.github.owner}/${CONFIG.github.repo}/releases/latest`)
-  .then((r) => (r.ok ? r.json() : Promise.reject()))
-  .then((rel) => {
-    const exe = (rel.assets || []).find((a) => /\.exe$/i.test(a.name) && !/blockmap/i.test(a.name));
-    if (!exe) return;
-    // Shows the version and size; links to this release's file (older releases had the version in the name)
-    const mb = (exe.size / 1048576).toFixed(0);
-    const when = new Date(rel.published_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
-    const v = (rel.tag_name || "").replace(/^v/, "");
-    installer = exe.browser_download_url;
-    installerSize = `Version ${v} · ${mb} MB`;
-    $("win-version").textContent = `Version ${v} · Windows 10 and 11`;
-    $("win-detail").textContent = `For the school office. Works without internet. ${mb} MB, released ${when}.`;
-    $("hero-meta").textContent = `Version ${v} · ${mb} MB · free updates, installed automatically.`;
-  })
-  .catch(() => {});
 </script>
 </body>
 </html>
