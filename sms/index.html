@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Download Campusly SMS</title>
+<meta name="description" content="Campusly SMS: the school office phone app that sends the school's SMS. Download the latest version.">
+<meta name="theme-color" content="#0b1f47">
+<link rel="icon" href="../assets/sms-icon.png">
+<style>
+  :root{--navy:#0b1f47;--teal:#0d9a8a;--blue:#0f5f8c;--gold:#f5b83d;--ink:#0e1a33;--text:#33415c;--muted:#64748b;--line:#e3e8f2}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--text);background:#eef3f9;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+  .hero{width:100%;padding:48px 20px 110px;text-align:center;color:#fff;position:relative;overflow:hidden;
+    background:radial-gradient(90% 70% at 15% 0%,rgba(255,255,255,.18),transparent 60%),linear-gradient(150deg,var(--teal),var(--blue) 55%,var(--navy))}
+  .hero::after{content:"";position:absolute;width:420px;height:420px;right:-140px;bottom:-220px;border-radius:50%;background:radial-gradient(circle,rgba(245,184,61,.25),transparent 65%)}
+  .icon{width:104px;height:104px;border-radius:26px;box-shadow:0 18px 40px rgba(0,0,0,.3);animation:pop .6s cubic-bezier(.2,.8,.2,1.2) both}
+  h1{font-size:30px;font-weight:800;margin-top:18px;letter-spacing:-.4px;animation:up .5s .1s both}
+  .sub{opacity:.88;margin-top:6px;font-size:15px;animation:up .5s .18s both}
+  .card{position:relative;z-index:2;width:min(440px,calc(100% - 32px));margin-top:-78px;background:rgba(255,255,255,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border:1px solid rgba(255,255,255,.9);border-radius:24px;box-shadow:0 24px 60px rgba(11,31,71,.18);padding:24px;animation:up .55s .25s both}
+  .row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+  .row:last-of-type{border:0}
+  .row b{color:var(--ink)}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:#dcfce7;color:#15803d;font-weight:800;font-size:12.5px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:18px;height:56px;border:0;border-radius:16px;cursor:pointer;text-decoration:none;
+    font:800 17px inherit;font-family:inherit;color:#fff;background:linear-gradient(120deg,var(--teal),var(--blue));box-shadow:0 12px 28px rgba(15,95,140,.35);transition:transform .15s}
+  .btn:active{transform:scale(.98)}
+  .btn svg{width:22px;height:22px}
+  .bar{height:6px;border-radius:3px;background:#e3e8f2;overflow:hidden;margin-top:14px}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:3px;transition:width .1s linear}
+  .status{text-align:center;font-size:13.5px;color:var(--muted);margin-top:10px;min-height:20px}
+  .steps{width:min(440px,calc(100% - 32px));margin:22px 0 10px}
+  .steps h2{font-size:12px;letter-spacing:1px;color:var(--muted);font-weight:800;margin:0 4px 10px}
+  .step{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.9);border-radius:16px;padding:12px 14px;margin-bottom:8px;font-size:14px;animation:up .5s both}
+  .step:nth-child(2){animation-delay:.35s}.step:nth-child(3){animation-delay:.42s}.step:nth-child(4){animation-delay:.49s}.step:nth-child(5){animation-delay:.56s}
+  .n{flex:0 0 26px;height:26px;border-radius:9px;background:#e0f2ef;color:var(--teal);font-weight:800;display:grid;place-items:center;font-size:13px}
+  .step b{color:var(--ink)}
+  footer{margin:18px 0 30px;font-size:12.5px;color:var(--muted);text-align:center}
+  footer a{color:var(--blue)}
+  .err{display:none;background:#fff7ed;color:#9a3412;border-radius:12px;padding:10px 12px;font-size:13.5px;margin-top:12px}
+  @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  @keyframes pop{0%{opacity:0;transform:scale(.7)}100%{opacity:1;transform:scale(1)}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+  <section class="hero">
+    <img class="icon" src="../assets/sms-icon.png" alt="Campusly SMS">
+    <h1>Campusly SMS</h1>
+    <p class="sub">The school office phone that sends your school's SMS</p>
+  </section>
+
+  <main class="card">
+    <div class="row"><span>Version</span><b id="ver">checking...</b></div>
+    <div class="row"><span>Size</span><b id="size">-</b></div>
+    <div class="row"><span>Updated</span><b id="date">-</b></div>
+    <div class="row"><span>For</span><span class="pill">Android phones</span></div>
+    <a class="btn" id="go" href="https://github.com/Waseem-Hassan-Code/campusly-releases/releases/download/campusly-sms/Campusly-SMS.apk">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
+      <span id="golabel">Download</span>
+    </a>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="status" id="status">Getting the latest version...</div>
+    <div class="err" id="err"></div>
+  </main>
+
+  <section class="steps">
+    <h2>AFTER THE DOWNLOAD</h2>
+    <div class="step"><span class="n">1</span><span>Open <b>Campusly-SMS.apk</b> from the notification or the Downloads folder.</span></div>
+    <div class="step"><span class="n">2</span><span>Tap <b>Update</b> (or Install). If Android asks, allow installing from this browser.</span></div>
+    <div class="step"><span class="n">3</span><span>Open Campusly SMS. An update keeps the phone linked to the school and the SMS waiting on it.</span></div>
+    <div class="step"><span class="n">4</span><span>New phone? Link it with the QR code in Campusly Desktop: <b>SMS Center &gt; Link a phone</b>.</span></div>
+  </section>
+
+  <footer>Campusly · <a href="../">campusly website</a></footer>
+
+<script>
+(() => {
+  const REPO = "Waseem-Hassan-Code/campusly-releases", TAG = "campusly-sms", APK = "Campusly-SMS.apk";
+  const $ = (id) => document.getElementById(id);
+  const go = $("go"), bar = $("bar"), status = $("status");
+  const params = new URLSearchParams(location.search);
+  const wanted = params.get("v");
+  // Opened from the phone app ("Download update"): start by itself after a short countdown
+  const auto = params.has("v") || params.get("auto") === "1";
+  const isAndroid = /android/i.test(navigator.userAgent);
+  let url = go.href, started = false;
+
+  const start = () => {
+    if (started) return;
+    started = true;
+    bar.style.width = "100%";
+    status.textContent = "Downloading... Open the file when it finishes.";
+    $("golabel").textContent = "Download again";
+    location.href = url;
+  };
+  go.addEventListener("click", (e) => { e.preventDefault(); started = false; start(); });
+
+  fetch(`https://api.github.com/repos/${REPO}/releases/tags/${TAG}`, { headers: { Accept: "application/vnd.github+json" } })
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error("GitHub said " + r.status))))
+    .then((rel) => {
+      const a = (rel.assets || []).find((x) => x.name === APK);
+      if (!a) throw new Error("No download is published yet.");
+      url = a.browser_download_url;
+      go.href = url;
+      const v = (/version\s+(\d+\.\d+\.\d+)/i.exec(rel.body || "") || [])[1] || wanted || "latest";
+      $("ver").textContent = v;
+      $("size").textContent = (a.size / 1048576).toFixed(1) + " MB";
+      $("date").textContent = new Date(a.updated_at).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+      $("golabel").textContent = "Download " + (v === "latest" ? "" : v);
+      if (!auto) { status.textContent = isAndroid ? "Tap Download to get the app." : "Open this page on the Android phone to install it."; return; }
+      // Countdown on the bar, then download (the button still works at any time)
+      let t = 0; const total = 30;
+      status.textContent = "Your download starts in 3 seconds...";
+      const iv = setInterval(() => {
+        t++; bar.style.width = (t / total) * 100 + "%";
+        if (t % 10 === 0 && t < total) status.textContent = `Your download starts in ${3 - t / 10} second${3 - t / 10 === 1 ? "" : "s"}...`;
+        if (t >= total) { clearInterval(iv); start(); }
+      }, 100);
+    })
+    .catch((e) => {
+      $("ver").textContent = wanted || "latest";
+      status.textContent = "Tap Download to get the app.";
+      const err = $("err"); err.style.display = "block";
+      err.textContent = "Could not check the version (" + e.message + "). The download button still works.";
+    });
+})();
+</script>
+</body>
+</html>
