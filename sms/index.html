@@ -39,6 +39,11 @@
   .step b{color:var(--ink)}
   footer{margin:18px 0 30px;font-size:12.5px;color:var(--muted);text-align:center}
   footer a{color:var(--blue)}
+  .status b{color:var(--ink)}
+  .alt{display:block;text-align:center;font-size:12.5px;color:var(--muted);margin-top:8px}
+  .alt a{color:var(--blue)}
+  .ok{display:none;background:#ecfdf5;color:#065f46;border-radius:12px;padding:12px 14px;font-size:13.5px;margin-top:12px;line-height:1.5}
+  .btn[aria-busy="true"]{opacity:.85;pointer-events:none}
   .err{display:none;background:#fff7ed;color:#9a3412;border-radius:12px;padding:10px 12px;font-size:13.5px;margin-top:12px}
   @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   @keyframes pop{0%{opacity:0;transform:scale(.7)}100%{opacity:1;transform:scale(1)}}
@@ -63,7 +68,9 @@
     </a>
     <div class="bar"><i id="bar"></i></div>
     <div class="status" id="status">Getting the latest version...</div>
+    <div class="ok" id="ok"></div>
     <div class="err" id="err"></div>
+    <span class="alt">Not starting? <a id="direct" href="https://github.com/Waseem-Hassan-Code/campusly-releases/releases/download/campusly-sms/Campusly-SMS.apk">Use the direct link</a></span>
   </main>
 
   <section class="steps">
@@ -78,54 +85,126 @@
 
 <script>
 (() => {
+  // The version and the APK come from Campusly's server, so the download happens on
+  // this page with its progress shown. If that is not possible (old browser, server
+  // not reachable, an in-app browser that cannot save files) the GitHub link is used.
+  const API = "https://campusly-api.velmora.win/api/v1/sms-app";
   const REPO = "Waseem-Hassan-Code/campusly-releases", TAG = "campusly-sms", APK = "Campusly-SMS.apk";
+  const GITHUB = `https://github.com/${REPO}/releases/download/${TAG}/${APK}`;
   const $ = (id) => document.getElementById(id);
-  const go = $("go"), bar = $("bar"), status = $("status");
+  const go = $("go"), bar = $("bar"), status = $("status"), ok = $("ok"), err = $("err");
   const params = new URLSearchParams(location.search);
   const wanted = params.get("v");
   // Opened from the phone app ("Download update"): start by itself after a short countdown
   const auto = params.has("v") || params.get("auto") === "1";
   const isAndroid = /android/i.test(navigator.userAgent);
-  let url = go.href, started = false;
+  let size = 0, version = wanted || "", busy = false, fromServer = false;
 
-  const start = () => {
-    if (started) return;
-    started = true;
-    bar.style.width = "100%";
-    status.textContent = "Downloading... Open the file when it finishes.";
-    $("golabel").textContent = "Download again";
-    location.href = url;
+  const mb = (n) => (n / 1048576).toFixed(1);
+  const secs = (s) => (s >= 90 ? Math.round(s / 60) + " min" : Math.max(1, Math.round(s)) + " s");
+  const showErr = (t) => { err.textContent = t; err.style.display = t ? "block" : "none"; };
+  const label = (t) => ($("golabel").textContent = t);
+  const fill = (v, sz, date) => {
+    if (v) { version = v; $("ver").textContent = v; label("Download " + v); }
+    if (sz) { size = sz; $("size").textContent = mb(sz) + " MB"; }
+    if (date) $("date").textContent = new Date(date).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
   };
-  go.addEventListener("click", (e) => { e.preventDefault(); started = false; start(); });
 
-  fetch(`https://api.github.com/repos/${REPO}/releases/tags/${TAG}`, { headers: { Accept: "application/vnd.github+json" } })
-    .then((r) => (r.ok ? r.json() : Promise.reject(new Error("GitHub said " + r.status))))
-    .then((rel) => {
-      const a = (rel.assets || []).find((x) => x.name === APK);
-      if (!a) throw new Error("No download is published yet.");
-      url = a.browser_download_url;
-      go.href = url;
-      const v = (/version\s+(\d+\.\d+\.\d+)/i.exec(rel.body || "") || [])[1] || wanted || "latest";
-      $("ver").textContent = v;
-      $("size").textContent = (a.size / 1048576).toFixed(1) + " MB";
-      $("date").textContent = new Date(a.updated_at).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
-      $("golabel").textContent = "Download " + (v === "latest" ? "" : v);
-      if (!auto) { status.textContent = isAndroid ? "Tap Download to get the app." : "Open this page on the Android phone to install it."; return; }
-      // Countdown on the bar, then download (the button still works at any time)
-      let t = 0; const total = 30;
-      status.textContent = "Your download starts in 3 seconds...";
-      const iv = setInterval(() => {
-        t++; bar.style.width = (t / total) * 100 + "%";
-        if (t % 10 === 0 && t < total) status.textContent = `Your download starts in ${3 - t / 10} second${3 - t / 10 === 1 ? "" : "s"}...`;
-        if (t >= total) { clearInterval(iv); start(); }
-      }, 100);
+  // Without the server: the old way, straight from GitHub (the browser leaves this page)
+  const viaGitHub = (why) => {
+    if (why) showErr(why);
+    status.textContent = "Downloading from GitHub... Open the file when it finishes.";
+    bar.style.width = "100%";
+    location.href = GITHUB;
+  };
+
+  const download = async () => {
+    if (busy) return;
+    if (!fromServer || !window.ReadableStream || !window.fetch) return viaGitHub();
+    busy = true; go.setAttribute("aria-busy", "true");
+    ok.style.display = "none"; showErr("");
+    label("Downloading..."); bar.style.width = "0%";
+    status.textContent = "Starting the download...";
+    try {
+      const res = await fetch(API + "/download", { cache: "no-store" });
+      if (!res.ok || !res.body) throw new Error("the server said " + res.status);
+      const total = Number(res.headers.get("Content-Length")) || size;
+      const reader = res.body.getReader();
+      const parts = []; let got = 0; const t0 = Date.now(); let shown = 0;
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        parts.push(value); got += value.length;
+        const now = Date.now();
+        if (now - shown > 150 || got === total) {
+          shown = now;
+          const speed = got / Math.max(0.2, (now - t0) / 1000);
+          const pct = total ? Math.min(100, (got / total) * 100) : 0;
+          bar.style.width = pct.toFixed(1) + "%";
+          label(total ? `Downloading ${Math.floor(pct)}%` : "Downloading...");
+          status.innerHTML = total
+            ? `<b>${mb(got)}</b> of ${mb(total)} MB · ${mb(speed)} MB/s · ${secs((total - got) / speed)} left`
+            : `<b>${mb(got)} MB</b> · ${mb(speed)} MB/s`;
+        }
+      }
+      if (total && got !== total) throw new Error("the download stopped early");
+      // Save it: the browser puts it in Downloads and shows its notification
+      const url = URL.createObjectURL(new Blob(parts, { type: "application/vnd.android.package-archive" }));
+      const a = document.createElement("a");
+      a.href = url; a.download = APK; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 120000);
+      bar.style.width = "100%";
+      label("Download again");
+      status.textContent = `Downloaded ${mb(got)} MB.`;
+      ok.innerHTML = "<b>Ready to install.</b> Tap the download notification, or open <b>" + APK + "</b> from your Downloads folder, then tap <b>Update</b> or <b>Install</b>.";
+      ok.style.display = "block";
+    } catch (e) {
+      label("Try again");
+      bar.style.width = "0%";
+      status.textContent = "The download did not finish.";
+      showErr("Could not download here (" + e.message + "). Tap Try again, or use the direct link below.");
+    } finally {
+      busy = false; go.removeAttribute("aria-busy");
+    }
+  };
+  go.addEventListener("click", (e) => { e.preventDefault(); download(); });
+
+  const ready = () => {
+    if (!auto) { status.textContent = isAndroid ? "Tap Download to get the app." : "Open this page on the Android phone to install it."; return; }
+    // Countdown on the bar, then download (the button still works at any time)
+    let t = 0; const total = 30;
+    status.textContent = "Your download starts in 3 seconds...";
+    const iv = setInterval(() => {
+      t++; bar.style.width = (t / total) * 100 + "%";
+      if (t % 10 === 0 && t < total) status.textContent = `Your download starts in ${3 - t / 10} second${3 - t / 10 === 1 ? "" : "s"}...`;
+      if (t >= total) { clearInterval(iv); download(); }
+    }, 100);
+  };
+
+  fetch(API, { cache: "no-store" })
+    .then((r) => (r.ok ? r.json() : Promise.reject(new Error("server " + r.status))))
+    .then((d) => {
+      if (!d.available) throw new Error("not published");
+      fromServer = true;
+      fill(d.version, d.size, d.publishedAt);
+      ready();
     })
-    .catch((e) => {
-      $("ver").textContent = wanted || "latest";
-      status.textContent = "Tap Download to get the app.";
-      const err = $("err"); err.style.display = "block";
-      err.textContent = "Could not check the version (" + e.message + "). The download button still works.";
-    });
+    .catch(() =>
+      // Server not reachable: read the version from GitHub (limited per network), download from there
+      fetch(`https://api.github.com/repos/${REPO}/releases/tags/${TAG}`, { headers: { Accept: "application/vnd.github+json" } })
+        .then((r) => (r.ok ? r.json() : Promise.reject(new Error("GitHub said " + r.status))))
+        .then((rel) => {
+          const a = (rel.assets || []).find((x) => x.name === APK);
+          if (!a) throw new Error("No download is published yet.");
+          fill((/version\s+(\d+\.\d+\.\d+)/i.exec(rel.body || "") || [])[1] || wanted, a.size, a.updated_at);
+          ready();
+        })
+        .catch(() => {
+          $("ver").textContent = wanted || "latest";
+          label("Download");
+          status.textContent = "Tap Download to get the app.";
+        })
+    );
 })();
 </script>
 </body>
